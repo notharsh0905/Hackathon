@@ -1,6 +1,6 @@
 # SUSTAINOVATE Hackathon 2027 — API Contract
 
-> **Status:** Registration contract confirmed (`feature/backend-registration`)  
+> **Status:** Audited against backend implementation (`feature/backend-docs-tests`)  
 > **Scope:** Official contract between Backend and Frontend for SUSTAINOVATE Hackathon 2027.  
 > **Note:** No authentication, payments, file uploads, team size limits, or email verification are part of this contract.
 
@@ -160,7 +160,7 @@ Submit a free registration for SUSTAINOVATE Hackathon 2027.
 | --- | --- | --- | --- |
 | `full_name` | `string` | **Yes** | Trimmed; non-empty (`2`–`120` chars) |
 | `email` | `string` | **Yes** | Trimmed & lowercased; valid email; **unique** (`409` on duplicate) |
-| `phone` | `string` | **Yes** | Trimmed; `7`–`20` chars; digits and optional `+`, spaces, `-` |
+| `phone` | `string` | **Yes** | Trimmed; optional leading `+` followed by `7`–`20` chars (`digits`, spaces, or `-`) |
 | `program_level` | `string` (enum) | **Yes** | One of: `"Undergraduate"`, `"Postgraduate"`, `"Research Scholar"` |
 | `department` | `string` | **Yes** | Trimmed; non-empty (`2`–`120` chars) |
 | `roll_number` | `string` | **Yes** | Trimmed; non-empty (`2`–`50` chars); **unique** case-insensitively (`409` on duplicate) |
@@ -206,7 +206,9 @@ Unknown fields are rejected with `400 Bad Request` (`VALIDATION_ERROR`).
 }
 ```
 
-> `idea_title` and `idea_summary` are returned as `null` when omitted.
+> `idea_title` and `idea_summary` are returned as `null` when omitted or sent as empty/whitespace-only strings.
+>
+> **Validation order:** Request body parsing and Zod schema validation run before the deadline check. After `2027-01-26T23:59:59+05:30`, invalid payloads return `400 VALIDATION_ERROR` while valid payloads return `403 REGISTRATION_CLOSED`.
 
 #### Response — `400 Bad Request`
 
@@ -219,12 +221,14 @@ Unknown fields are rejected with `400 Bad Request` (`VALIDATION_ERROR`).
     "details": [
       {
         "field": "focus_area",
-        "issue": "Invalid enum value. Expected 'Clean Energy' | 'Sustainable Agriculture' | 'Waste Management' | 'Water Conservation' | 'Green Technology' | 'Climate Action'"
+        "issue": "Must be one of: Clean Energy, Sustainable Agriculture, Waste Management, Water Conservation, Green Technology, Climate Action."
       }
     ]
   }
 }
 ```
+
+For malformed JSON request bodies (with `Content-Type: application/json`), Fastify returns `400` through the centralized error handler with `error.code: "VALIDATION_ERROR"`, Fastify's JSON parse message, and `details: []`.
 
 #### Response — `403 Forbidden` (Past Registration Deadline)
 
