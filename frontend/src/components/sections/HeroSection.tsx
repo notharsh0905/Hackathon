@@ -1,0 +1,234 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { EVENT_INFO } from "@/data/event";
+import { HeroTitleCanvas } from "@/components/ui/HeroTitleCanvas";
+
+export function HeroSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const revealLayerRef = useRef<HTMLDivElement>(null);
+  const dispRef = useRef<SVGFEDisplacementMapElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    const reveal = revealLayerRef.current;
+    if (!el || !reveal) return;
+
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reduced) {
+      reveal.style.setProperty("--r", "0px");
+      return;
+    }
+
+    let x = 50;
+    let y = 50;
+    let r = 0;
+    let targetR = 0;
+    let scale = 14;
+    let targetScale = 14;
+    let raf = 0;
+    let inside = false;
+
+    const setPointer = (clientX: number, clientY: number) => {
+      const b = el.getBoundingClientRect();
+      x = ((clientX - b.left) / b.width) * 100;
+      y = ((clientY - b.top) / b.height) * 100;
+      inside = true;
+      targetR = 64;
+      targetScale = 24;
+    };
+
+    const render = () => {
+      r += (targetR - r) * 0.16;
+      scale += (targetScale - scale) * 0.12;
+      reveal.style.setProperty("--mx", `${x}%`);
+      reveal.style.setProperty("--my", `${y}%`);
+      reveal.style.setProperty("--r", `${r}px`);
+      if (dispRef.current) {
+        dispRef.current.setAttribute("scale", scale.toFixed(1));
+      }
+      if (Math.abs(targetR - r) > 0.4 || inside) {
+        raf = requestAnimationFrame(render);
+      } else {
+        raf = 0;
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      setPointer(e.clientX, e.clientY);
+      if (!raf) raf = requestAnimationFrame(render);
+    };
+
+    const onLeave = () => {
+      inside = false;
+      targetR = 0;
+      targetScale = 14;
+      if (!raf) raf = requestAnimationFrame(render);
+    };
+
+    const onDown = (e: PointerEvent) => {
+      setPointer(e.clientX, e.clientY);
+      targetR = 64;
+      targetScale = 28;
+      if (!raf) raf = requestAnimationFrame(render);
+    };
+
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    el.addEventListener("pointerdown", onDown);
+
+    const pulseTimer = window.setTimeout(() => {
+      x = 50;
+      y = 50;
+      targetR = 64;
+      if (!raf) raf = requestAnimationFrame(render);
+      window.setTimeout(() => {
+        targetR = 0;
+        if (!raf) raf = requestAnimationFrame(render);
+      }, 900);
+    }, 450);
+
+    return () => {
+      window.clearTimeout(pulseTimer);
+      if (raf) cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      el.removeEventListener("pointerdown", onDown);
+    };
+  }, []);
+
+  return (
+    <section
+      id="top"
+      ref={sectionRef}
+      aria-label="SUSTAINOVATE 2027 hero"
+      className="relative isolate flex min-h-[calc(100svh-64px)] cursor-crosshair flex-col items-center justify-center overflow-hidden bg-ink py-14 text-bright lg:py-20"
+    >
+      {/* Liquid displacement SVG filter for hero reveal */}
+      <svg width="0" height="0" aria-hidden="true" className="absolute">
+        <filter id="heroLiquidWarp">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.02 0.026"
+            numOctaves={2}
+            seed={7}
+            result="warp"
+          />
+          <feDisplacementMap
+            ref={dispRef}
+            in="SourceGraphic"
+            in2="warp"
+            scale={18}
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </svg>
+
+      {/* Base uncoloured layer: rotating Earth video (grayscale) + B&W hands */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden bg-ink"
+      >
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-35 grayscale contrast-125 brightness-75 mix-blend-screen"
+        >
+          <source src="/media/earth-video.mp4" type="video/mp4" />
+        </video>
+
+        <img
+          src="/images/hands-bw.jpg"
+          alt=""
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-85 mix-blend-screen"
+        />
+
+        {/* Revealed coloured layer: rotating Earth video (colour) + colour hands via radial liquid-warp */}
+        <div
+          ref={revealLayerRef}
+          className="absolute inset-0"
+          style={{
+            clipPath: "circle(var(--r, 0px) at var(--mx, 50%) var(--my, 50%))",
+            filter: "url(#heroLiquidWarp) saturate(1.15) contrast(1.05)",
+          }}
+        >
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-55 mix-blend-screen"
+          >
+            <source src="/media/earth-video.mp4" type="video/mp4" />
+          </video>
+
+          <img
+            src="/images/hands-color.jpg"
+            alt=""
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-95 mix-blend-screen"
+          />
+        </div>
+
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.4)_0%,rgba(0,0,0,0.75)_85%)]" />
+      </div>
+
+      {/* Center editorial lockup matching KaneCLI */}
+      <div className="relative z-10 container-page flex flex-col items-center text-center">
+        <p className="font-pixel text-base uppercase tracking-[0.25em] text-[#a8a8a8] sm:text-xl">
+          WELCOME TO
+        </p>
+
+        <div className="mt-3 w-full">
+          <HeroTitleCanvas />
+        </div>
+
+        <p className="mt-2 font-plex text-xs uppercase tracking-[0.2em] text-[#a8a8a8] sm:text-sm">
+          by {EVENT_INFO.institution}
+        </p>
+
+        <p className="mt-6 max-w-md font-plex text-sm leading-relaxed text-lightgray">
+          {EVENT_INFO.tagline}
+        </p>
+
+        <p className="mt-5 flex flex-wrap justify-center gap-x-3 gap-y-1 font-pixel text-xs uppercase tracking-[0.2em] text-lime sm:text-base">
+          <span>{EVENT_INFO.prizePool} PRIZE POOL</span>
+          <span aria-hidden="true" className="text-lightgray">
+            ·
+          </span>
+          <span>{EVENT_INFO.registrationFee}</span>
+          <span aria-hidden="true" className="text-lightgray">
+            ·
+          </span>
+          <span>{EVENT_INFO.institutionShort} KANPUR</span>
+        </p>
+
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-4 font-plex text-sm">
+          <a
+            href="#register"
+            className="inline-flex min-h-11 items-center bg-bright px-6 font-medium text-ink transition-colors hover:bg-lime"
+          >
+            Register Now →
+          </a>
+          <a
+            href="#timeline"
+            className="inline-flex min-h-11 items-center border border-lime/80 bg-ink/80 px-6 text-lime transition-colors hover:bg-lime hover:text-ink"
+          >
+            Explore Timeline
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
