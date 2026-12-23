@@ -4,7 +4,7 @@
 
 Official repository for the **SUSTAINOVATE Hackathon 2027** website, organised by **Chhatrapati Shahu Ji Maharaj Vishwavidyalaya, Kanpur (CSJMU)**.
 
-> Status: Initial setup and planning phase. No backend or frontend implementation code has been added yet. See [docs/API.md](./docs/API.md) (on `docs/api-contract`) for the draft API contract.
+> Status: Backend API (`GET /api/health`, `POST /api/registrations`) is implemented and tested with Node.js, TypeScript, Fastify, Zod, and local SQLite (`node:sqlite`). Frontend implementation is pending in `frontend/`. See [docs/API.md](./docs/API.md) for the API contract and [backend/README.md](./backend/README.md) for backend setup details.
 
 ---
 
@@ -44,14 +44,63 @@ Official repository for the **SUSTAINOVATE Hackathon 2027** website, organised b
 
 ```text
 .
-├── backend/         # Backend service (placeholder — implementation pending)
+├── backend/         # Node.js + TypeScript + Fastify + Zod backend API (SQLite local / PG-ready)
 ├── frontend/        # Frontend web app (placeholder — implementation pending)
 ├── docs/
-│   └── API.md       # Draft Backend ↔ Frontend API contract
+│   └── API.md       # Backend ↔ Frontend API contract
 ├── .env.example     # Environment variable placeholders (no secrets)
 ├── .gitignore       # Ignore rules for Node, Go, Python, .env, OS, and IDE files
-└── README.md        # Project overview, event facts, and workflow rules
+└── README.md        # Project overview, event facts, setup, and workflow rules
 ```
+
+---
+
+## Local Setup (Backend)
+
+### Prerequisites
+
+- **Node.js `>=22`** (`v24.12.0` used locally; built-in `node:sqlite` requires Node 22.5+ / 24+)
+- **npm**
+
+### 1. Copy Environment Variables
+
+From the repository root:
+
+```bash
+cp .env.example .env
+```
+
+The backend loads `backend/.env` first if present, otherwise falls back to the repository root `.env`.
+
+### 2. Configure `DATABASE_URL`
+
+- **Local dev (SQLite — currently wired):**
+  ```env
+  DATABASE_URL=file:./data/sustainovate.db
+  ```
+  Supported SQLite formats: `file:./path.db`, `sqlite:./path.db`, a file path, or `:memory:`. Parent directories are created automatically.
+- **PostgreSQL swap (production-ready boundary):**
+  The service layer depends only on the `RegistrationRepository` interface (`backend/src/models/registration.model.ts`). Passing a `postgresql://` URL currently throws an explicit error reminding you to implement and wire a PostgreSQL `RegistrationRepository` adapter before switching.
+
+### 3. Install, Build, Test, and Run
+
+```bash
+# Install backend dependencies
+npm --prefix backend install
+
+# Typecheck, build, and run automated tests
+npm --prefix backend run typecheck
+npm --prefix backend run build
+npm --prefix backend test
+
+# Run development server (watch mode)
+npm --prefix backend run dev
+
+# Or run compiled production build
+npm --prefix backend start
+```
+
+See [backend/README.md](./backend/README.md) for module layout and endpoint notes.
 
 ---
 
