@@ -30,12 +30,11 @@ export function BuildItSection() {
           </div>
 
           <DisplacementEarthReveal
-            dirtySrc="/images/earth-3-dirty.jpg"
-            cleanSrc="/images/earth-3-clean.jpg"
-            alt="Interactive reveal transforming a deforested polluted tiny planet into a lush green Earth"
-            className="mx-auto w-48 sm:w-56"
-            aspectClassName="aspect-square"
-            circularMask
+            dirtySrc="/images/earth-3-dirty.webp"
+            cleanSrc="/images/earth-3-clean.webp"
+            alt="Interactive reveal transforming cupped hands holding dry polluted soil and a wilted plant into healthy clean soil with a green sprout"
+            className="mx-auto w-56 sm:w-64 lg:w-72"
+            aspectClassName="aspect-[56/51]"
           />
         </div>
       </div>

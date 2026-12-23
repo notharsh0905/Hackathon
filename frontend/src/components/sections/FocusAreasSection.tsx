@@ -7,7 +7,7 @@ export function FocusAreasSection() {
   return (
     <section
       id="focus-areas"
-      className="scroll-mt-20 border-t border-dashed border-hairline bg-ink py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-dashed border-hairline bg-ink py-14 sm:py-20 lg:py-28"
     >
       <div className="container-page">
         <SectionHeader

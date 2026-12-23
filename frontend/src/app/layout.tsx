@@ -44,8 +44,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${interTight.variable} ${doto.variable} ${ibmPlexMono.variable} ${silkscreen.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var mq=window.matchMedia("(prefers-color-scheme: light)");document.documentElement.dataset.theme=mq.matches?"light":"dark";}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-ink text-bright font-plex selection:bg-lime selection:text-ink">
         <a
           href="#main-content"

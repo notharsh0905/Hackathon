@@ -25,7 +25,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="scroll-mt-20 border-t border-dashed border-hairline bg-ink py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-dashed border-hairline bg-ink py-14 sm:py-20 lg:py-28"
     >
       <div className="container-page">
         <div className="grid items-end gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
@@ -51,11 +51,12 @@ export function AboutSection() {
 
           {/* Seamless Earth Pair 1 */}
           <DisplacementEarthReveal
-            dirtySrc="/images/earth-1-dirty.png"
-            cleanSrc="/images/earth-1-clean.png"
+            dirtySrc="/images/earth-1-dirty.webp"
+            cleanSrc="/images/earth-1-clean.webp"
             alt="Interactive reveal transforming a polluted globe held in hands into a healthy sprouted Earth"
             className="mx-auto w-56 sm:w-64"
             aspectClassName="aspect-[1619/2000]"
+            eager
           />
         </div>
 

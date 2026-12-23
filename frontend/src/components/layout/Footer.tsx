@@ -7,7 +7,7 @@ export function Footer() {
       className="border-t border-hairline bg-ink text-lightgray"
     >
       <div className="container-page py-6 sm:py-8 font-plex text-sm">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
           <div className="flex items-center gap-3">
             <img
               src="/images/csjmu-logo.png"

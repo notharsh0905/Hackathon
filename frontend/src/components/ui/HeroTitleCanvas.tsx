@@ -39,27 +39,37 @@ export function HeroTitleCanvas() {
     let width = 0;
     let height = 0;
     let fontSize = 56;
+    let textColor =
+      document.documentElement.dataset.theme === "light"
+        ? "#0a0a0a"
+        : "#f2f2f2";
+    let limeColor =
+      document.documentElement.dataset.theme === "light"
+        ? "#3d6300"
+        : "#daff52";
 
     const buildParticles = () => {
       const rect = wrap.getBoundingClientRect();
-      width = Math.max(300, Math.round(rect.width));
-      height = Math.max(120, Math.round(rect.height));
+      width = Math.max(280, Math.round(rect.width));
+      height = Math.max(108, Math.round(rect.height));
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      fontSize = Math.max(32, Math.min(72, Math.round(width * 0.092)));
+      fontSize = Math.max(28, Math.min(72, Math.round(width * 0.092)));
 
-      // Crisp solid bold text canvas (excluding the right dissolve tail)
+      const dissolveStart = 0.61;
+
+      // Crisp solid bold text canvas (excluding the 2027 particle tail)
       const solid = document.createElement("canvas");
       solid.width = width * dpr;
       solid.height = height * dpr;
       const sctx = solid.getContext("2d");
       if (sctx) {
         sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        sctx.fillStyle = "#f2f2f2";
+        sctx.fillStyle = textColor;
         sctx.textAlign = "center";
         sctx.textBaseline = "middle";
         sctx.font = `700 ${fontSize}px "Inter Tight", system-ui, sans-serif`;
@@ -67,21 +77,21 @@ export function HeroTitleCanvas() {
 
         sctx.save();
         sctx.beginPath();
-        sctx.rect(0, height * 0.5, width * 0.57, height * 0.5);
+        sctx.rect(0, height * 0.5, width * dissolveStart, height * 0.5);
         sctx.clip();
         sctx.fillText("Hackathon 2027", width * 0.5, height * 0.72);
         sctx.restore();
       }
       solidCanvas = solid;
 
-      // Sample particles for hover ripple + static dissolve tail
+      // Sample particles for hover ripple + clearly legible "2027" dissolve tail
       const off = document.createElement("canvas");
       off.width = width;
       off.height = height;
       const octx = off.getContext("2d");
       if (!octx) return;
 
-      octx.fillStyle = "#f2f2f2";
+      octx.fillStyle = textColor;
       octx.textAlign = "center";
       octx.textBaseline = "middle";
       octx.font = `700 ${fontSize}px "Inter Tight", system-ui, sans-serif`;
@@ -89,7 +99,7 @@ export function HeroTitleCanvas() {
       octx.fillText("Hackathon 2027", width * 0.5, height * 0.72);
 
       const imgData = octx.getImageData(0, 0, width, height).data;
-      const step = width < 480 ? 3 : 4;
+      const step = width < 480 ? 2 : 3;
       const nextParticles: Particle[] = [];
 
       for (let y = 0; y < height; y += step) {
@@ -99,18 +109,19 @@ export function HeroTitleCanvas() {
 
           const isSecondLine = y > height * 0.52;
           const normX = x / width;
-          const isTail = isSecondLine && normX > 0.57;
+          const isTail = isSecondLine && normX > dissolveStart;
 
           let dissolveOffsetX = 0;
           let dissolveOffsetY = 0;
           let alpha = 1;
 
           if (isTail) {
-            const t = Math.min(1, (normX - 0.57) / 0.32);
-            if (Math.random() > 1 - t * 0.72) continue;
-            dissolveOffsetX = t * t * (Math.random() * 56 + 6);
-            dissolveOffsetY = (Math.random() - 0.5) * t * 20;
-            alpha = Math.max(0.24, 1 - t * 0.68);
+            const t = Math.min(1, (normX - dissolveStart) / 0.28);
+            // Keep most pixels of "2027" intact with tight scatter so it reads unmistakably as 2027
+            if (Math.random() > 1 - t * 0.28) continue;
+            dissolveOffsetX = t * (Math.random() * 6 + 1);
+            dissolveOffsetY = (Math.random() - 0.5) * t * 4;
+            alpha = Math.max(0.62, 1 - t * 0.32);
           }
 
           nextParticles.push({
@@ -120,9 +131,9 @@ export function HeroTitleCanvas() {
             y: y + dissolveOffsetY,
             vx: 0,
             vy: 0,
-            size: step === 3 ? 2.4 : 3.0,
+            size: step === 2 ? 1.8 : 2.4,
             alpha,
-            isLime: isTail && normX > 0.65 && Math.random() < 0.2,
+            isLime: isTail && normX > 0.66 && Math.random() < 0.22,
             isTail,
           });
         }
@@ -134,7 +145,7 @@ export function HeroTitleCanvas() {
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const hoverRadius = 78;
+      const hoverRadius = width < 480 ? 52 : 78;
 
       // Draw crisp solid bold text, punching out only the cursor ripple circle
       if (solidCanvas) {
@@ -149,7 +160,7 @@ export function HeroTitleCanvas() {
         ctx.restore();
       }
 
-      // Draw dissolve tail particles + rippling particles near cursor
+      // Draw legible "2027" dissolve tail + rippling particles near cursor
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
@@ -181,7 +192,7 @@ export function HeroTitleCanvas() {
 
         if (p.isTail || displaced || nearCursor) {
           ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = p.isLime || displaced ? "#daff52" : "#f2f2f2";
+          ctx.fillStyle = p.isLime || displaced ? limeColor : textColor;
           ctx.fillRect(p.x, p.y, p.size, p.size);
         }
       }
@@ -213,12 +224,29 @@ export function HeroTitleCanvas() {
       if (reduced) draw();
     };
 
+    const themeObserver = new MutationObserver(() => {
+      const isLight = document.documentElement.dataset.theme === "light";
+      const next = isLight ? "#0a0a0a" : "#f2f2f2";
+      const nextLime = isLight ? "#3d6300" : "#daff52";
+      if (next !== textColor || nextLime !== limeColor) {
+        textColor = next;
+        limeColor = nextLime;
+        buildParticles();
+        if (reduced) draw();
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     window.addEventListener("resize", onResize);
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerleave", onPointerLeave);
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
+      themeObserver.disconnect();
       window.removeEventListener("resize", onResize);
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerleave", onPointerLeave);
@@ -228,7 +256,7 @@ export function HeroTitleCanvas() {
   return (
     <div
       ref={wrapRef}
-      className="relative mx-auto h-[136px] w-[min(48rem,calc(100vw-2rem))] sm:h-[172px]"
+      className="relative mx-auto h-[108px] w-full max-w-[48rem] sm:h-[148px] lg:h-[172px]"
     >
       <h1 className="sr-only">SUSTAINOVATE Hackathon 2027</h1>
       <canvas

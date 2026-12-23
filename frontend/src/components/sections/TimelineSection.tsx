@@ -29,19 +29,19 @@ export function TimelineSection() {
               {TIMELINE_MILESTONES.map((milestone) => (
                 <li
                   key={milestone.date}
-                  className={`grid grid-cols-[7.5rem_minmax(0,1fr)_auto] items-baseline gap-4 border-b border-dashed border-hairline px-3 py-4 transition-colors sm:grid-cols-[9.5rem_minmax(0,1fr)_auto] ${
+                  className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 border-b border-dashed border-hairline px-3 py-4 transition-colors sm:grid-cols-[9.5rem_minmax(0,1fr)_auto] sm:gap-4 ${
                     milestone.isDeadline ? "bg-surface" : "hover:bg-surface/50"
                   }`}
                 >
                   <span
-                    className={`font-plex text-xs tabular-nums sm:text-sm ${
+                    className={`col-span-2 font-plex text-xs tabular-nums sm:col-span-1 sm:text-sm ${
                       milestone.isDeadline ? "text-lime" : "text-lightgray"
                     }`}
                   >
                     {milestone.date}
                   </span>
 
-                  <span className="font-display text-lg text-bright">
+                  <span className="font-display text-base text-bright sm:text-lg">
                     {milestone.title}
                   </span>
 

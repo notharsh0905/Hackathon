@@ -8,6 +8,16 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: light)");
+    const apply = () => {
+      document.documentElement.dataset.theme = mq.matches ? "light" : "dark";
+    };
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
     const sectionIds = NAV_ITEMS.map((item) => item.href.replace("#", ""));
     const elements = sectionIds
       .map((id) => document.getElementById(id))
@@ -45,11 +55,11 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-hairline bg-ink/85 backdrop-blur">
       <nav
         aria-label="Primary navigation"
-        className="container-page flex h-16 items-center justify-between gap-6"
+        className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4 lg:gap-6"
       >
         <a
           href="#top"
-          className="flex items-center gap-2.5 shrink-0"
+          className="flex min-w-0 items-center gap-2 sm:gap-2.5"
           onClick={() => setMobileOpen(false)}
         >
           <img
@@ -57,10 +67,11 @@ export function Navbar() {
             alt="CSJMU Logo"
             width={36}
             height={36}
-            className="h-8 w-8 rounded-full bg-white object-cover"
+            className="h-8 w-8 shrink-0 rounded-full bg-white object-cover"
           />
-          <span className="font-pixel text-xs uppercase tracking-[0.18em] text-bright">
-            {EVENT_INFO.fullTitle}
+          <span className="truncate font-pixel text-[10px] uppercase tracking-[0.14em] text-bright sm:text-xs sm:tracking-[0.18em]">
+            <span className="sm:hidden">{EVENT_INFO.name}</span>
+            <span className="hidden sm:inline">{EVENT_INFO.fullTitle}</span>
           </span>
         </a>
 
@@ -75,7 +86,7 @@ export function Navbar() {
                   className={`inline-block border px-2.5 py-1.5 font-plex text-sm transition-colors ${
                     isActive
                       ? "border-lime text-bright"
-                      : "border-transparent text-[#a8a8a8] hover:border-lime hover:text-bright"
+                      : "border-transparent text-muted hover:border-lime hover:text-bright"
                   }`}
                 >
                   {item.label}
@@ -85,10 +96,10 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <a
             href="#register"
-            className="inline-flex items-center border border-lime px-4 py-2 font-plex text-sm text-lime transition-colors hover:bg-lime hover:text-ink"
+            className="inline-flex min-h-10 items-center whitespace-nowrap border border-lime px-3 py-1.5 font-plex text-xs text-lime transition-colors hover:bg-lime hover:text-ink sm:px-4 sm:py-2 sm:text-sm"
           >
             Register Now
           </a>
@@ -99,7 +110,7 @@ export function Navbar() {
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center border border-hairline text-bright transition-colors hover:border-lime lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center border border-hairline text-bright transition-colors hover:border-lime lg:hidden"
           >
             <svg
               viewBox="0 0 20 20"
