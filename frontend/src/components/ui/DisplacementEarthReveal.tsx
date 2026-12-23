@@ -10,6 +10,7 @@ interface DisplacementEarthRevealProps {
   className?: string;
   aspectClassName?: string;
   circularMask?: boolean;
+  eager?: boolean;
 }
 
 export function DisplacementEarthReveal({
@@ -20,6 +21,7 @@ export function DisplacementEarthReveal({
   className = "mx-auto w-60 sm:w-64",
   aspectClassName = "aspect-square",
   circularMask = false,
+  eager = false,
 }: DisplacementEarthRevealProps) {
   const uid = useId().replace(/:/g, "");
   const filterId = `liquidWarp-${uid}`;
@@ -172,7 +174,8 @@ export function DisplacementEarthReveal({
           <img
             src={dirtySrc}
             alt=""
-            loading="lazy"
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
             decoding="async"
             className="pointer-events-none absolute inset-0 h-full w-full object-contain"
           />
@@ -201,7 +204,7 @@ export function DisplacementEarthReveal({
             <img
               src={cleanSrc}
               alt=""
-              loading="lazy"
+              loading={eager ? "eager" : "lazy"}
               decoding="async"
               className="h-full w-full object-contain"
             />

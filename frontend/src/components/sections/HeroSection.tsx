@@ -8,11 +8,45 @@ export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const revealLayerRef = useRef<HTMLDivElement>(null);
   const dispRef = useRef<SVGFEDisplacementMapElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const colorCanvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const el = sectionRef.current;
     const reveal = revealLayerRef.current;
+    const video = videoRef.current;
+    const colorCanvas = colorCanvasRef.current;
     if (!el || !reveal) return;
+
+    const ctx = colorCanvas ? colorCanvas.getContext("2d") : null;
+
+    const drawVideoCover = () => {
+      if (!video || !colorCanvas || !ctx || video.readyState < 2) return;
+      const vw = video.videoWidth;
+      const vh = video.videoHeight;
+      if (!vw || !vh) return;
+      const rect = el.getBoundingClientRect();
+      const cw = Math.max(1, Math.round(rect.width));
+      const ch = Math.max(1, Math.round(rect.height));
+      if (colorCanvas.width !== cw || colorCanvas.height !== ch) {
+        colorCanvas.width = cw;
+        colorCanvas.height = ch;
+      }
+      const videoRatio = vw / vh;
+      const canvasRatio = cw / ch;
+      let sx = 0;
+      let sy = 0;
+      let sw = vw;
+      let sh = vh;
+      if (videoRatio > canvasRatio) {
+        sw = vh * canvasRatio;
+        sx = (vw - sw) * 0.5;
+      } else {
+        sh = vw / canvasRatio;
+        sy = (vh - sh) * 0.5;
+      }
+      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, cw, ch);
+    };
 
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -48,6 +82,9 @@ export function HeroSection() {
       reveal.style.setProperty("--r", `${r}px`);
       if (dispRef.current) {
         dispRef.current.setAttribute("scale", scale.toFixed(1));
+      }
+      if (r > 0.5) {
+        drawVideoCover();
       }
       if (Math.abs(targetR - r) > 0.4 || inside) {
         raf = requestAnimationFrame(render);
@@ -133,6 +170,7 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0 overflow-hidden bg-ink"
       >
         <video
+          ref={videoRef}
           autoPlay
           muted
           loop
@@ -152,7 +190,7 @@ export function HeroSection() {
           className="absolute inset-0 h-full w-full object-cover object-center opacity-85 mix-blend-screen"
         />
 
-        {/* Revealed coloured layer: rotating Earth video (colour) + colour hands via radial liquid-warp */}
+        {/* Revealed coloured layer: synced single-source Earth canvas (colour) + colour hands via radial liquid-warp */}
         <div
           ref={revealLayerRef}
           className="absolute inset-0"
@@ -161,16 +199,11 @@ export function HeroSection() {
             filter: "url(#heroLiquidWarp) saturate(1.15) contrast(1.05)",
           }}
         >
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
+          <canvas
+            ref={colorCanvasRef}
+            aria-hidden="true"
             className="absolute inset-0 h-full w-full object-cover object-center opacity-55 mix-blend-screen"
-          >
-            <source src="/media/earth-video.mp4" type="video/mp4" />
-          </video>
+          />
 
           <img
             src="/images/hands-color.jpg"

@@ -52,6 +52,39 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Dark mode theme background image + exact requested color overrides:
+   heading -> black, green text -> white */
+section.bg-ink:not(#top),
+footer.bg-ink {
+  background-color: #032114;
+  background-image: url("/images/bg-dark.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+section.bg-ink:not(#top) .bg-hairline {
+  background-color: transparent;
+}
+
+section.bg-ink:not(#top)
+  .bg-ink:not(input):not(select):not(textarea):not(button):not(label):not(a),
+section.bg-ink:not(#top) .bg-surface {
+  background-color: rgba(14, 72, 42, 0.38);
+}
+
+section.bg-ink:not(#top) h2,
+section.bg-ink:not(#top) h2 span,
+section.bg-ink:not(#top) h3,
+section.bg-ink:not(#top) h3 span {
+  color: #000000;
+}
+
+section.bg-ink:not(#top) .text-lime,
+footer.bg-ink .text-lime {
+  color: #ffffff;
+}
+
 .container-page {
   width: calc(min(100%, 75.5rem) - 2rem);
   margin-inline: auto;
@@ -85,16 +118,32 @@ body {
   right: -1px;
 }
 
-/* Inverted light band matching KaneCLI #prizes */
+/* Inverted light band matching KaneCLI #prizes with light mode bg image
+   and exact requested color overrides: heading -> white, green text -> black */
 .band-light {
   --bright: #0a0a0a;
   --hairline: #c4c4c4;
   --ink: #f2f2f2;
   --lightgray: #5c5c5c;
-  --surface: #e8e8e8;
+  --surface: rgba(232, 232, 232, 0.72);
   --surface-2: #dfdfdf;
-  background-color: #f2f2f2;
+  background-color: #e9f9e9;
+  background-image: url("/images/bg-light.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: #0a0a0a;
+}
+
+.band-light h2,
+.band-light h2 span,
+.band-light h3,
+.band-light h3 span {
+  color: #ffffff;
+}
+
+.band-light .text-lime {
+  color: #000000;
 }
 
 /* Torn-edge cursor reveal layers from SUSTAINOVATE_cursor_hero.zip */

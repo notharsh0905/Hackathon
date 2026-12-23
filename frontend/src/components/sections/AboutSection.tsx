@@ -56,6 +56,7 @@ export function AboutSection() {
             alt="Interactive reveal transforming a polluted globe held in hands into a healthy sprouted Earth"
             className="mx-auto w-56 sm:w-64"
             aspectClassName="aspect-[1619/2000]"
+            eager
           />
         </div>
 
