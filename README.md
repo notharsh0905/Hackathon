@@ -8,19 +8,9 @@ Official repository for the **SUSTAINOVATE Hackathon 2027** platform, organised 
 
 ---
 
-## Website Previews
+## Website Preview
 
-### Hero — Interactive Particle Title, B&W → Colour Hands & Rotating Earth Video
 ![SUSTAINOVATE Hackathon 2027 Hero](docs/screenshots/hero.png)
-
-### About & Timeline
-![About and Timeline Sections](docs/screenshots/about-timeline.png)
-
-### Prize Pool & Focus Areas
-![Prize Pool and Focus Areas Sections](docs/screenshots/prizes-focus.png)
-
-### Registration & Compact Footer
-![Registration Form and Footer](docs/screenshots/register-footer.png)
 
 ---
 
