@@ -18,7 +18,7 @@ export const envSchema = z.object({
         .map((origin) => origin.trim())
         .filter((origin) => origin.length > 0),
     ),
-  DATABASE_URL: z.string().default(''),
+  DATABASE_URL: z.string().default('file:./data/sustainovate.db'),
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
