@@ -6,7 +6,7 @@ export function PrizePoolSection() {
   return (
     <section
       id="prizes"
-      className="band-light scroll-mt-20 border-t border-dashed border-transparent py-20 sm:py-28"
+      className="band-light scroll-mt-20 border-t border-dashed border-transparent py-14 sm:py-20 lg:py-28"
     >
       <div className="container-page">
         <div className="grid items-end gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
@@ -36,13 +36,13 @@ export function PrizePoolSection() {
           />
         </div>
 
-        <div className="mt-14 brackets border border-dashed border-hairline bg-surface p-8 sm:p-12">
+        <div className="mt-10 brackets border border-dashed border-hairline bg-surface p-5 sm:mt-14 sm:p-8 lg:p-12">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="font-pixel text-xs uppercase tracking-[0.25em] text-lightgray">
                 TOTAL PRIZE POOL
               </p>
-              <p className="mt-4 font-dots text-[clamp(3rem,8vw,5.25rem)] leading-none font-black tracking-[-0.02em] text-bright tabular-nums">
+              <p className="mt-3 font-dots text-[clamp(2.25rem,10vw,5.25rem)] leading-none font-black tracking-[-0.02em] text-bright tabular-nums sm:mt-4">
                 {EVENT_INFO.prizePool}
               </p>
             </div>

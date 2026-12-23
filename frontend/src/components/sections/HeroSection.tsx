@@ -104,7 +104,7 @@ export function HeroSection() {
       id="top"
       ref={sectionRef}
       aria-label="SUSTAINOVATE 2027 hero"
-      className="relative isolate flex min-h-[calc(100svh-64px)] cursor-crosshair flex-col items-center justify-center overflow-hidden bg-ink py-14 text-bright lg:py-20"
+      className="relative isolate flex min-h-[calc(100svh-64px)] cursor-crosshair flex-col items-center justify-center overflow-hidden bg-ink py-10 text-bright sm:py-16 lg:py-20"
     >
       {/* Liquid displacement SVG filter for hero reveal */}
       <svg width="0" height="0" aria-hidden="true" className="absolute">
@@ -186,44 +186,44 @@ export function HeroSection() {
 
       {/* Center editorial lockup matching KaneCLI */}
       <div className="relative z-10 container-page flex flex-col items-center text-center">
-        <p className="font-pixel text-base uppercase tracking-[0.25em] text-[#a8a8a8] sm:text-xl">
+        <p className="font-pixel text-xs uppercase tracking-[0.22em] text-[#a8a8a8] sm:text-base lg:text-xl">
           WELCOME TO
         </p>
 
-        <div className="mt-3 w-full">
+        <div className="mt-2 w-full sm:mt-3">
           <HeroTitleCanvas />
         </div>
 
-        <p className="mt-2 font-plex text-xs uppercase tracking-[0.2em] text-[#a8a8a8] sm:text-sm">
+        <p className="mt-2 max-w-sm font-plex text-[11px] uppercase tracking-[0.14em] text-[#a8a8a8] sm:max-w-none sm:text-sm sm:tracking-[0.2em]">
           by {EVENT_INFO.institution}
         </p>
 
-        <p className="mt-6 max-w-md font-plex text-sm leading-relaxed text-lightgray">
+        <p className="mt-5 max-w-md font-plex text-xs leading-relaxed text-lightgray sm:mt-6 sm:text-sm">
           {EVENT_INFO.tagline}
         </p>
 
-        <p className="mt-5 flex flex-wrap justify-center gap-x-3 gap-y-1 font-pixel text-xs uppercase tracking-[0.2em] text-lime sm:text-base">
+        <p className="mt-4 flex flex-wrap justify-center gap-x-2.5 gap-y-1.5 font-pixel text-[10px] uppercase tracking-[0.14em] text-lime sm:mt-5 sm:gap-x-3 sm:text-sm sm:tracking-[0.2em]">
           <span>{EVENT_INFO.prizePool} PRIZE POOL</span>
-          <span aria-hidden="true" className="text-lightgray">
+          <span aria-hidden="true" className="hidden text-lightgray sm:inline">
             ·
           </span>
           <span>{EVENT_INFO.registrationFee}</span>
-          <span aria-hidden="true" className="text-lightgray">
+          <span aria-hidden="true" className="hidden text-lightgray sm:inline">
             ·
           </span>
           <span>{EVENT_INFO.institutionShort} KANPUR</span>
         </p>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-4 font-plex text-sm">
+        <div className="mt-6 flex w-full max-w-xs flex-col items-stretch justify-center gap-3 font-plex text-sm sm:mt-7 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:gap-4">
           <a
             href="#register"
-            className="inline-flex min-h-11 items-center bg-bright px-6 font-medium text-ink transition-colors hover:bg-lime"
+            className="inline-flex min-h-11 items-center justify-center bg-bright px-6 font-medium text-ink transition-colors hover:bg-lime"
           >
             Register Now →
           </a>
           <a
             href="#timeline"
-            className="inline-flex min-h-11 items-center border border-lime/80 bg-ink/80 px-6 text-lime transition-colors hover:bg-lime hover:text-ink"
+            className="inline-flex min-h-11 items-center justify-center border border-lime/80 bg-ink/80 px-6 text-lime transition-colors hover:bg-lime hover:text-ink"
           >
             Explore Timeline
           </a>
