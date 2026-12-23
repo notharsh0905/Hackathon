@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
   --ink: #000000;
   --bright: #f2f2f2;
+  --muted: #a8a8a8;
   --lightgray: #7e7e7e;
   --hairline: #37383a;
   --surface: #0b0b0b;
@@ -15,9 +17,26 @@
   --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+html[data-theme="light"] {
+  color-scheme: light;
+  --ink: #ffffff;
+  --bright: #0a0a0a;
+  --muted: #3f3f46;
+  --lightgray: #52525b;
+  --hairline: #d4d4d4;
+  --surface: #f5f5f5;
+  --surface-2: #e9e9e9;
+  --lime: #daff52;
+  --lime-deep: #f0f9d4;
+  --card: #0a0a0a;
+  --danger: #c62828;
+  --danger-deep: #fdecea;
+}
+
 @theme inline {
   --color-ink: var(--ink);
   --color-bright: var(--bright);
+  --color-muted: var(--muted);
   --color-lightgray: var(--lightgray);
   --color-hairline: var(--hairline);
   --color-surface: var(--surface);
@@ -50,39 +69,71 @@ body {
   font-family: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
-/* Dark mode theme background image + exact requested color overrides:
-   heading -> black, green text -> white */
-section.bg-ink:not(#top),
-footer.bg-ink {
-  background-color: #032114;
-  background-image: url("/images/bg-dark.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+/* Hero media adaptation: seamless on pure black (dark) & pure white (light) */
+.hero-media-video-base {
+  opacity: 0.35;
+  filter: grayscale(1) contrast(1.25) brightness(0.75);
+  mix-blend-mode: screen;
 }
 
-section.bg-ink:not(#top) .bg-hairline {
-  background-color: transparent;
+.hero-media-img-base {
+  opacity: 0.85;
+  mix-blend-mode: screen;
 }
 
-section.bg-ink:not(#top)
-  .bg-ink:not(input):not(select):not(textarea):not(button):not(label):not(a),
-section.bg-ink:not(#top) .bg-surface {
-  background-color: rgba(14, 72, 42, 0.38);
+.hero-media-video-reveal {
+  opacity: 0.55;
+  mix-blend-mode: screen;
 }
 
-section.bg-ink:not(#top) h2,
-section.bg-ink:not(#top) h2 span,
-section.bg-ink:not(#top) h3,
-section.bg-ink:not(#top) h3 span {
-  color: #000000;
+.hero-media-img-reveal {
+  opacity: 0.95;
+  mix-blend-mode: screen;
 }
 
-section.bg-ink:not(#top) .text-lime,
-footer.bg-ink .text-lime {
-  color: #ffffff;
+.hero-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 0, 0, 0.75) 85%
+  );
+}
+
+html[data-theme="light"] .hero-media-video-base {
+  opacity: 0.22;
+  filter: grayscale(1) invert(1) contrast(1.1);
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="light"] .hero-media-img-base {
+  opacity: 0.32;
+  filter: grayscale(1) invert(1) contrast(1.08);
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="light"] .hero-media-video-reveal {
+  opacity: 0.38;
+  filter: invert(1) hue-rotate(180deg) saturate(1.2);
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="light"] .hero-media-img-reveal {
+  opacity: 0.5;
+  filter: invert(1) hue-rotate(180deg) saturate(1.15);
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="light"] .hero-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0.82) 85%
+  );
 }
 
 .container-page {
@@ -118,32 +169,29 @@ footer.bg-ink .text-lime {
   right: -1px;
 }
 
-/* Inverted light band matching KaneCLI #prizes with light mode bg image
-   and exact requested color overrides: heading -> white, green text -> black */
+/* Inverted contrast band: pure white in dark mode, pure black in light mode */
 .band-light {
   --bright: #0a0a0a;
-  --hairline: #c4c4c4;
-  --ink: #f2f2f2;
-  --lightgray: #5c5c5c;
-  --surface: rgba(232, 232, 232, 0.72);
-  --surface-2: #dfdfdf;
-  background-color: #e9f9e9;
-  background-image: url("/images/bg-light.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  --muted: #3f3f46;
+  --hairline: #d4d4d4;
+  --ink: #ffffff;
+  --lightgray: #52525b;
+  --surface: #f5f5f5;
+  --surface-2: #e9e9e9;
+  background-color: #ffffff;
   color: #0a0a0a;
 }
 
-.band-light h2,
-.band-light h2 span,
-.band-light h3,
-.band-light h3 span {
-  color: #ffffff;
-}
-
-.band-light .text-lime {
-  color: #000000;
+html[data-theme="light"] .band-light {
+  --bright: #f2f2f2;
+  --muted: #a8a8a8;
+  --hairline: #37383a;
+  --ink: #000000;
+  --lightgray: #7e7e7e;
+  --surface: #0b0b0b;
+  --surface-2: #141414;
+  background-color: #000000;
+  color: #f2f2f2;
 }
 
 /* Torn-edge cursor reveal layers from SUSTAINOVATE_cursor_hero.zip */

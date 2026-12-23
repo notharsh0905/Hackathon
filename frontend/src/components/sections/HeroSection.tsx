@@ -176,7 +176,7 @@ export function HeroSection() {
           loop
           playsInline
           preload="metadata"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-35 grayscale contrast-125 brightness-75 mix-blend-screen"
+          className="hero-media-video-base absolute inset-0 h-full w-full object-cover object-center"
         >
           <source src="/media/earth-video.mp4" type="video/mp4" />
         </video>
@@ -187,7 +187,7 @@ export function HeroSection() {
           loading="eager"
           decoding="async"
           fetchPriority="high"
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-85 mix-blend-screen"
+          className="hero-media-img-base absolute inset-0 h-full w-full object-cover object-center"
         />
 
         {/* Revealed coloured layer: synced single-source Earth canvas (colour) + colour hands via radial liquid-warp */}
@@ -202,7 +202,7 @@ export function HeroSection() {
           <canvas
             ref={colorCanvasRef}
             aria-hidden="true"
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-55 mix-blend-screen"
+            className="hero-media-video-reveal absolute inset-0 h-full w-full object-cover object-center"
           />
 
           <img
@@ -210,16 +210,16 @@ export function HeroSection() {
             alt=""
             loading="eager"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-95 mix-blend-screen"
+            className="hero-media-img-reveal absolute inset-0 h-full w-full object-cover object-center"
           />
         </div>
 
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.4)_0%,rgba(0,0,0,0.75)_85%)]" />
+        <div className="hero-vignette absolute inset-0" />
       </div>
 
       {/* Center editorial lockup matching KaneCLI */}
       <div className="relative z-10 container-page flex flex-col items-center text-center">
-        <p className="font-pixel text-xs uppercase tracking-[0.22em] text-[#a8a8a8] sm:text-base lg:text-xl">
+        <p className="font-pixel text-xs uppercase tracking-[0.22em] text-muted sm:text-base lg:text-xl">
           WELCOME TO
         </p>
 
@@ -227,7 +227,7 @@ export function HeroSection() {
           <HeroTitleCanvas />
         </div>
 
-        <p className="mt-2 max-w-sm font-plex text-[11px] uppercase tracking-[0.14em] text-[#a8a8a8] sm:max-w-none sm:text-sm sm:tracking-[0.2em]">
+        <p className="mt-2 max-w-sm font-plex text-[11px] uppercase tracking-[0.14em] text-muted sm:max-w-none sm:text-sm sm:tracking-[0.2em]">
           by {EVENT_INFO.institution}
         </p>
 

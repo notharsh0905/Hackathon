@@ -39,6 +39,10 @@ export function HeroTitleCanvas() {
     let width = 0;
     let height = 0;
     let fontSize = 56;
+    let textColor =
+      document.documentElement.dataset.theme === "light"
+        ? "#0a0a0a"
+        : "#f2f2f2";
 
     const buildParticles = () => {
       const rect = wrap.getBoundingClientRect();
@@ -61,7 +65,7 @@ export function HeroTitleCanvas() {
       const sctx = solid.getContext("2d");
       if (sctx) {
         sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        sctx.fillStyle = "#f2f2f2";
+        sctx.fillStyle = textColor;
         sctx.textAlign = "center";
         sctx.textBaseline = "middle";
         sctx.font = `700 ${fontSize}px "Inter Tight", system-ui, sans-serif`;
@@ -83,7 +87,7 @@ export function HeroTitleCanvas() {
       const octx = off.getContext("2d");
       if (!octx) return;
 
-      octx.fillStyle = "#f2f2f2";
+      octx.fillStyle = textColor;
       octx.textAlign = "center";
       octx.textBaseline = "middle";
       octx.font = `700 ${fontSize}px "Inter Tight", system-ui, sans-serif`;
@@ -184,7 +188,7 @@ export function HeroTitleCanvas() {
 
         if (p.isTail || displaced || nearCursor) {
           ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = p.isLime || displaced ? "#daff52" : "#f2f2f2";
+          ctx.fillStyle = p.isLime || displaced ? "#daff52" : textColor;
           ctx.fillRect(p.x, p.y, p.size, p.size);
         }
       }
@@ -216,12 +220,29 @@ export function HeroTitleCanvas() {
       if (reduced) draw();
     };
 
+    const themeObserver = new MutationObserver(() => {
+      const next =
+        document.documentElement.dataset.theme === "light"
+          ? "#0a0a0a"
+          : "#f2f2f2";
+      if (next !== textColor) {
+        textColor = next;
+        buildParticles();
+        if (reduced) draw();
+      }
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     window.addEventListener("resize", onResize);
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerleave", onPointerLeave);
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
+      themeObserver.disconnect();
       window.removeEventListener("resize", onResize);
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerleave", onPointerLeave);
