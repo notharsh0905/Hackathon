@@ -31,9 +31,18 @@ const silkscreen = Silkscreen({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sustainovate-2027-csjmu.web.app"),
   title: "SUSTAINOVATE Hackathon 2027 — CSJMU Kanpur",
   description:
     "Transform Ideas into Sustainable Ventures. Official hackathon organised by Chhatrapati Shahu Ji Maharaj Vishwavidyalaya, Kanpur (CSJMU). ₹1,00,000 Prize Pool. Free Registration.",
+  openGraph: {
+    title: "SUSTAINOVATE Hackathon 2027 — CSJMU Kanpur",
+    description:
+      "Transform Ideas into Sustainable Ventures. Official hackathon organised by CSJMU Kanpur. ₹1,00,000 Prize Pool. Free Registration.",
+    url: "https://sustainovate-2027-csjmu.web.app",
+    siteName: "SUSTAINOVATE Hackathon 2027",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

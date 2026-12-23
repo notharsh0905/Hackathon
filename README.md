@@ -4,6 +4,8 @@
 
 Official repository for the **SUSTAINOVATE Hackathon 2027** platform, organised by **Chhatrapati Shahu Ji Maharaj Vishwavidyalaya, Kanpur (CSJMU)**.
 
+> **Live Website:** [https://sustainovate-2027-csjmu.web.app](https://sustainovate-2027-csjmu.web.app) (hosted on Firebase Hosting)
+>
 > **Status:** Both the **Next.js 16 + TypeScript + Tailwind CSS v4 frontend** (`frontend/`) and the **Node.js + Fastify + SQLite backend API** (`backend/`) are implemented and aligned against [docs/API.md](./docs/API.md).
 
 ---
@@ -102,6 +104,21 @@ npm --prefix backend run dev
 ```
 
 See [docs/API.md](./docs/API.md) for the full API contract and [backend/README.md](./backend/README.md) for backend details.
+
+---
+
+## Deployment
+
+The frontend static export (`frontend/out`) is deployed on **Firebase Hosting**:
+
+- **Live URL:** [https://sustainovate-2027-csjmu.web.app](https://sustainovate-2027-csjmu.web.app)
+- **Project ID:** `sustainovate-2027-csjmu`
+
+```bash
+cd frontend
+npm run build
+firebase deploy --only hosting --project sustainovate-2027-csjmu
+```
 
 ---
 
