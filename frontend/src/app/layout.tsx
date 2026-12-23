@@ -51,7 +51,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;}}catch(e){}})();`,
+            __html: `(function(){try{var mq=window.matchMedia("(prefers-color-scheme: light)");document.documentElement.dataset.theme=mq.matches?"light":"dark";}catch(e){}})();`,
           }}
         />
       </head>
