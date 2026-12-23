@@ -43,6 +43,10 @@ export function HeroTitleCanvas() {
       document.documentElement.dataset.theme === "light"
         ? "#0a0a0a"
         : "#f2f2f2";
+    let limeColor =
+      document.documentElement.dataset.theme === "light"
+        ? "#3d6300"
+        : "#daff52";
 
     const buildParticles = () => {
       const rect = wrap.getBoundingClientRect();
@@ -188,7 +192,7 @@ export function HeroTitleCanvas() {
 
         if (p.isTail || displaced || nearCursor) {
           ctx.globalAlpha = p.alpha;
-          ctx.fillStyle = p.isLime || displaced ? "#daff52" : textColor;
+          ctx.fillStyle = p.isLime || displaced ? limeColor : textColor;
           ctx.fillRect(p.x, p.y, p.size, p.size);
         }
       }
@@ -221,12 +225,12 @@ export function HeroTitleCanvas() {
     };
 
     const themeObserver = new MutationObserver(() => {
-      const next =
-        document.documentElement.dataset.theme === "light"
-          ? "#0a0a0a"
-          : "#f2f2f2";
-      if (next !== textColor) {
+      const isLight = document.documentElement.dataset.theme === "light";
+      const next = isLight ? "#0a0a0a" : "#f2f2f2";
+      const nextLime = isLight ? "#3d6300" : "#daff52";
+      if (next !== textColor || nextLime !== limeColor) {
         textColor = next;
+        limeColor = nextLime;
         buildParticles();
         if (reduced) draw();
       }

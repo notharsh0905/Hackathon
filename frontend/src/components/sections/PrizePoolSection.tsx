@@ -6,7 +6,7 @@ export function PrizePoolSection() {
   return (
     <section
       id="prizes"
-      className="band-light scroll-mt-20 border-t border-dashed border-transparent py-14 sm:py-20 lg:py-28"
+      className="scroll-mt-20 border-t border-dashed border-hairline bg-ink py-14 sm:py-20 lg:py-28"
     >
       <div className="container-page">
         <div className="grid items-end gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
