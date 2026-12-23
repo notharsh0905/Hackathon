@@ -190,28 +190,31 @@ export function HeroSection() {
           className="hero-media-img-base absolute inset-0 h-full w-full object-cover object-center"
         />
 
-        {/* Revealed coloured layer: synced single-source Earth canvas (colour) + colour hands via radial liquid-warp */}
-        <div
-          ref={revealLayerRef}
-          className="hero-reveal-layer absolute inset-0"
-          style={{
-            clipPath: "circle(var(--r, 0px) at var(--mx, 50%) var(--my, 50%))",
-            filter: "url(#heroLiquidWarp) saturate(1.15) contrast(1.05)",
-          }}
-        >
-          <canvas
-            ref={colorCanvasRef}
-            aria-hidden="true"
-            className="hero-media-video-reveal absolute inset-0 h-full w-full object-cover object-center"
-          />
+        {/* Revealed coloured layer: outer blend wrapper isolates mix-blend-mode from SVG filter/clipPath */}
+        <div className="hero-reveal-blend pointer-events-none absolute inset-0">
+          <div
+            ref={revealLayerRef}
+            className="absolute inset-0"
+            style={{
+              clipPath:
+                "circle(var(--r, 0px) at var(--mx, 50%) var(--my, 50%))",
+              filter: "url(#heroLiquidWarp) saturate(1.15) contrast(1.05)",
+            }}
+          >
+            <canvas
+              ref={colorCanvasRef}
+              aria-hidden="true"
+              className="hero-media-video-reveal absolute inset-0 h-full w-full object-cover object-center"
+            />
 
-          <img
-            src="/images/hands-color.jpg"
-            alt=""
-            loading="eager"
-            decoding="async"
-            className="hero-media-img-reveal absolute inset-0 h-full w-full object-cover object-center"
-          />
+            <img
+              src="/images/hands-color.jpg"
+              alt=""
+              loading="eager"
+              decoding="async"
+              className="hero-media-img-reveal absolute inset-0 h-full w-full object-cover object-center"
+            />
+          </div>
         </div>
 
         <div className="hero-vignette absolute inset-0" />
