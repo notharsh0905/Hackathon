@@ -28,8 +28,8 @@ export function PrizePoolSection() {
 
           {/* Earth Pair 2 replacing KaneCLI's Discobolus figure */}
           <DisplacementEarthReveal
-            dirtySrc="/images/earth-2-dirty.png"
-            cleanSrc="/images/earth-2-clean.png"
+            dirtySrc="/images/earth-2-dirty.webp"
+            cleanSrc="/images/earth-2-clean.webp"
             alt="Interactive reveal transforming a smoking polluted Earth into a clean blue planet"
             className="mx-auto w-56 sm:w-64"
             aspectClassName="aspect-square"

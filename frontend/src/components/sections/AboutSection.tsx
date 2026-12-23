@@ -51,8 +51,8 @@ export function AboutSection() {
 
           {/* Seamless Earth Pair 1 */}
           <DisplacementEarthReveal
-            dirtySrc="/images/earth-1-dirty.png"
-            cleanSrc="/images/earth-1-clean.png"
+            dirtySrc="/images/earth-1-dirty.webp"
+            cleanSrc="/images/earth-1-clean.webp"
             alt="Interactive reveal transforming a polluted globe held in hands into a healthy sprouted Earth"
             className="mx-auto w-56 sm:w-64"
             aspectClassName="aspect-[1619/2000]"
