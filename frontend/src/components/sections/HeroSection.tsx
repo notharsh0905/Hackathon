@@ -193,7 +193,7 @@ export function HeroSection() {
         {/* Revealed coloured layer: synced single-source Earth canvas (colour) + colour hands via radial liquid-warp */}
         <div
           ref={revealLayerRef}
-          className="absolute inset-0"
+          className="hero-reveal-layer absolute inset-0"
           style={{
             clipPath: "circle(var(--r, 0px) at var(--mx, 50%) var(--my, 50%))",
             filter: "url(#heroLiquidWarp) saturate(1.15) contrast(1.05)",
