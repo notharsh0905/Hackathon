@@ -1,8 +1,8 @@
-# SUSTAINOVATE Hackathon 2027 — API Contract (Draft)
+# SUSTAINOVATE Hackathon 2027 — API Contract
 
-> **Status:** Draft (`docs/api-contract`)  
-> **Scope:** Initial contract template for Backend ↔ Frontend alignment. All participant registration fields marked **TBD** must be confirmed jointly before backend implementation begins on `feature/backend-core`.  
-> **Note:** No authentication, payments, file uploads, team size limits, or email verification are defined in this contract. Only confirmed event details are included.
+> **Status:** Registration contract confirmed (`feature/backend-registration`)  
+> **Scope:** Official contract between Backend and Frontend for SUSTAINOVATE Hackathon 2027.  
+> **Note:** No authentication, payments, file uploads, team size limits, or email verification are part of this contract.
 
 ---
 
@@ -15,6 +15,7 @@ All endpoints are served under the `/api` prefix and exchange JSON (`Content-Typ
 | `API_BASE_URL` | `http://localhost:8080` | Backend server root URL (local placeholder; update per environment). |
 | `FRONTEND_API_BASE_URL` | `http://localhost:8080/api` | Base URL consumed by the frontend client. |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:3000,http://localhost:5173` | Comma-separated list of frontend origins allowed via CORS. |
+| `DATABASE_URL` | `file:./data/sustainovate.db` | Database connection URL (SQLite for local dev; PostgreSQL-ready for deployment). |
 
 ### Common Headers
 
@@ -25,31 +26,34 @@ Content-Type: application/json
 
 ---
 
-## 2. Confirmed Enum: Focus Areas
+## 2. Confirmed Enums
 
-These are the **6 confirmed focus areas** for SUSTAINOVATE Hackathon 2027:
+### 2.1 Focus Areas (`focus_area`)
 
-| Display Label | Suggested Wire Value (**TBD: confirm string vs slug**) |
-| --- | --- |
-| `Clean Energy` | `clean_energy` |
-| `Sustainable Agriculture` | `sustainable_agriculture` |
-| `Waste Management` | `waste_management` |
-| `Water Conservation` | `water_conservation` |
-| `Green Technology` | `green_technology` |
-| `Climate Action` | `climate_action` |
+Exact display labels are transmitted as JSON strings:
 
 ```json
 [
-  "clean_energy",
-  "sustainable_agriculture",
-  "waste_management",
-  "water_conservation",
-  "green_technology",
-  "climate_action"
+  "Clean Energy",
+  "Sustainable Agriculture",
+  "Waste Management",
+  "Water Conservation",
+  "Green Technology",
+  "Climate Action"
 ]
 ```
 
-> **Open Decision:** Confirm with the Frontend Lead whether `focus_area` should transmit the lowercase `snake_case` slugs above or the exact display labels (`"Clean Energy"`, etc.).
+### 2.2 Eligibility Program Levels (`program_level`)
+
+Matches the confirmed eligibility (Undergraduate, Postgraduate and Research Scholars from CSJMU):
+
+```json
+[
+  "Undergraduate",
+  "Postgraduate",
+  "Research Scholar"
+]
+```
 
 ---
 
@@ -78,12 +82,12 @@ These are the **6 confirmed focus areas** for SUSTAINOVATE Hackathon 2027:
 }
 ```
 
-- `details` is an optional array of field-level validation issues (used primarily for `400` responses).
+- `details` is an array of field-level validation or conflict issues (empty array when not applicable).
 
 ```json
 {
   "field": "field_name",
-  "issue": "Reason validation failed"
+  "issue": "Reason validation or uniqueness check failed"
 }
 ```
 
@@ -94,7 +98,9 @@ These are the **6 confirmed focus areas** for SUSTAINOVATE Hackathon 2027:
 | `200 OK` | Request succeeded (e.g. health check) | — |
 | `201 Created` | Registration successfully created | — |
 | `400 Bad Request` | Missing, malformed, or invalid request payload | `VALIDATION_ERROR` |
-| `409 Conflict` | Duplicate registration conflict (uniqueness rule **TBD**) | `CONFLICT` |
+| `403 Forbidden` | Registration deadline (`2027-01-26T23:59:59+05:30`) has passed | `REGISTRATION_CLOSED` |
+| `404 Not Found` | Route does not exist | `NOT_FOUND` |
+| `409 Conflict` | Duplicate `email` or `roll_number` already registered | `CONFLICT` |
 | `500 Internal Server Error` | Unexpected server or database failure | `INTERNAL_ERROR` |
 
 ---
@@ -117,7 +123,7 @@ Verify that the backend API is running and reachable.
   "data": {
     "status": "ok",
     "service": "sustainovate-2027-api",
-    "timestamp": "2027-01-10T00:00:00Z"
+    "timestamp": "2027-01-10T00:00:00.000Z"
   }
 }
 ```
@@ -144,37 +150,37 @@ Submit a free registration for SUSTAINOVATE Hackathon 2027.
 - **Method:** `POST`
 - **Path:** `/api/registrations`
 - **Registration Cost:** Free
-- **Eligibility Context:** Undergraduate, Postgraduate and Research Scholars from CSJMU
-- **Confirmed Registration Window:** Launch `10 January 2027` — Deadline `26 January 2027` *(window enforcement behavior **TBD**)*
+- **Eligibility:** Undergraduate, Postgraduate and Research Scholars from CSJMU
+- **Confirmed Registration Deadline:** `26 January 2027` — enforced at **`2027-01-26T23:59:59+05:30` (IST)**
+- **Uniqueness Rule:** Both `email` and `roll_number` must be unique (case-insensitive). Duplicate values return `409 Conflict`.
 
-#### Request Body (Draft — TBD Fields)
+#### Request Body
 
-All participant fields below are **placeholders** to be confirmed with the Frontend Lead before finalizing the schema and validation rules.
-
-| Field | Type | Required | Description / Notes |
+| Field | Type | Required | Validation / Notes |
 | --- | --- | --- | --- |
-| `full_name` | `string` | **TBD** | Placeholder for participant name field(s) |
-| `email` | `string` | **TBD** | Placeholder for contact email |
-| `phone` | `string` | **TBD** | Placeholder for contact number |
-| `program_level` | `string` | **TBD** | Placeholder — confirm options matching eligibility (Undergraduate, Postgraduate, Research Scholar) |
-| `department` | `string` | **TBD** | Placeholder for CSJMU department/branch |
-| `roll_or_id_number` | `string` | **TBD** | Placeholder for institutional identifier (if collected) |
-| `focus_area` | `string` (enum) | **TBD** | Must be one of the 6 confirmed focus areas in Section 2 |
-| `idea_title` | `string` | **TBD** | Placeholder — confirm whether collected at registration |
-| `idea_summary` | `string` | **TBD** | Placeholder — confirm whether collected at registration |
-| `additional_fields` | `object` | **TBD** | Placeholder for any extra agreed form fields (e.g. participant grouping fields, if applicable) |
+| `full_name` | `string` | **Yes** | Trimmed; non-empty (`2`–`120` chars) |
+| `email` | `string` | **Yes** | Trimmed & lowercased; valid email; **unique** (`409` on duplicate) |
+| `phone` | `string` | **Yes** | Trimmed; `7`–`20` chars; digits and optional `+`, spaces, `-` |
+| `program_level` | `string` (enum) | **Yes** | One of: `"Undergraduate"`, `"Postgraduate"`, `"Research Scholar"` |
+| `department` | `string` | **Yes** | Trimmed; non-empty (`2`–`120` chars) |
+| `roll_number` | `string` | **Yes** | Trimmed; non-empty (`2`–`50` chars); **unique** case-insensitively (`409` on duplicate) |
+| `focus_area` | `string` (enum) | **Yes** | Exact display label from Section 2.1 |
+| `idea_title` | `string` | No | Optional; trimmed; max `200` chars |
+| `idea_summary` | `string` | No | Optional; trimmed; max `2000` chars |
+
+Unknown fields are rejected with `400 Bad Request` (`VALIDATION_ERROR`).
 
 ```json
 {
-  "full_name": "TBD",
-  "email": "TBD",
-  "phone": "TBD",
-  "program_level": "TBD",
-  "department": "TBD",
-  "roll_or_id_number": "TBD",
-  "focus_area": "clean_energy",
-  "idea_title": "TBD",
-  "idea_summary": "TBD"
+  "full_name": "Aarav Sharma",
+  "email": "aarav.sharma@csjmu.ac.in",
+  "phone": "+91 9876543210",
+  "program_level": "Undergraduate",
+  "department": "Computer Science and Engineering",
+  "roll_number": "CSJMU-2027-001",
+  "focus_area": "Clean Energy",
+  "idea_title": "Solar Microgrid Monitor",
+  "idea_summary": "Lightweight telemetry concept for rural solar microgrids."
 }
 ```
 
@@ -185,14 +191,22 @@ All participant fields below are **placeholders** to be confirmed with the Front
   "success": true,
   "message": "Registration received successfully.",
   "data": {
-    "id": "reg_placeholder_id",
-    "focus_area": "clean_energy",
-    "created_at": "2027-01-12T10:30:00Z"
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "full_name": "Aarav Sharma",
+    "email": "aarav.sharma@csjmu.ac.in",
+    "phone": "+91 9876543210",
+    "program_level": "Undergraduate",
+    "department": "Computer Science and Engineering",
+    "roll_number": "CSJMU-2027-001",
+    "focus_area": "Clean Energy",
+    "idea_title": "Solar Microgrid Monitor",
+    "idea_summary": "Lightweight telemetry concept for rural solar microgrids.",
+    "created_at": "2027-01-12T10:30:00.000Z"
   }
 }
 ```
 
-> **Note:** Exact fields echoed in `data` (e.g. reference code format, which submitted fields to return) are **TBD**.
+> `idea_title` and `idea_summary` are returned as `null` when omitted.
 
 #### Response — `400 Bad Request`
 
@@ -205,36 +219,43 @@ All participant fields below are **placeholders** to be confirmed with the Front
     "details": [
       {
         "field": "focus_area",
-        "issue": "Must be one of the 6 confirmed focus areas."
-      },
-      {
-        "field": "TBD_field",
-        "issue": "This field is required."
+        "issue": "Invalid enum value. Expected 'Clean Energy' | 'Sustainable Agriculture' | 'Waste Management' | 'Water Conservation' | 'Green Technology' | 'Climate Action'"
       }
     ]
   }
 }
 ```
 
-#### Response — `409 Conflict`
+#### Response — `403 Forbidden` (Past Registration Deadline)
+
+```json
+{
+  "success": false,
+  "error": {
+    "code": "REGISTRATION_CLOSED",
+    "message": "Registration closed on 26 January 2027 (23:59:59 IST).",
+    "details": []
+  }
+}
+```
+
+#### Response — `409 Conflict` (Duplicate `email` or `roll_number`)
 
 ```json
 {
   "success": false,
   "error": {
     "code": "CONFLICT",
-    "message": "A registration matching the unique identifier already exists.",
+    "message": "A registration with this email or roll number already exists.",
     "details": [
       {
-        "field": "TBD_unique_field",
-        "issue": "Duplicate value is not allowed."
+        "field": "email",
+        "issue": "A registration with this email already exists."
       }
     ]
   }
 }
 ```
-
-> **Open Decision:** Confirm which field(s), if any, should trigger a `409 Conflict` duplicate check.
 
 #### Response — `500 Internal Server Error`
 
@@ -243,19 +264,8 @@ All participant fields below are **placeholders** to be confirmed with the Front
   "success": false,
   "error": {
     "code": "INTERNAL_ERROR",
-    "message": "An unexpected error occurred while processing the registration.",
+    "message": "An unexpected error occurred.",
     "details": []
   }
 }
 ```
-
----
-
-## 5. Checklist to Confirm Before `feature/backend-core`
-
-- [ ] Exact list of required vs optional fields for `POST /api/registrations`
-- [ ] Field naming convention (`snake_case` vs `camelCase`) across JSON payloads
-- [ ] Wire values for `focus_area` (lowercase slugs vs display labels)
-- [ ] Which field(s) enforce uniqueness (`409 Conflict`)
-- [ ] Whether the backend enforces the registration deadline (`26 January 2027`) and timezone (e.g. IST `UTC+05:30`)
-- [ ] Whether any extra read endpoints are needed later for the website
