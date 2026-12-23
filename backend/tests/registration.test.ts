@@ -232,6 +232,63 @@ describe('POST /api/registrations', () => {
     assert.equal(body.error.code, 'VALIDATION_ERROR');
     assert.ok(body.error.details.length >= 3);
   });
+
+  it('returns 400 standard JSON envelope for malformed JSON request body', async () => {
+    const response = await app.inject({
+      method: 'POST',
+      url: '/api/registrations',
+      headers: {
+        'content-type': 'application/json',
+      },
+      payload: '{ "full_name": "Broken JSON"',
+    });
+
+    assert.equal(response.statusCode, 400);
+    assert.match(String(response.headers['content-type']), /application\/json/);
+
+    const body = response.json();
+    assert.equal(body.success, false);
+    assert.equal(body.error.code, 'VALIDATION_ERROR');
+    assert.ok(typeof body.error.message === 'string' && body.error.message.length > 0);
+    assert.deepEqual(body.error.details, []);
+  });
+
+  it('handles CORS preflight OPTIONS on /api/registrations for allowed origin', async () => {
+    const response = await app.inject({
+      method: 'OPTIONS',
+      url: '/api/registrations',
+      headers: {
+        origin: 'http://localhost:5173',
+        'access-control-request-method': 'POST',
+        'access-control-request-headers': 'Content-Type',
+      },
+    });
+
+    assert.equal(response.statusCode, 204);
+    assert.equal(
+      response.headers['access-control-allow-origin'],
+      'http://localhost:5173',
+    );
+    assert.match(String(response.headers['access-control-allow-methods']), /POST/);
+    assert.match(
+      String(response.headers['access-control-allow-headers']).toLowerCase(),
+      /content-type/,
+    );
+  });
+
+  it('does not echo Access-Control-Allow-Origin on OPTIONS /api/registrations for disallowed origin', async () => {
+    const response = await app.inject({
+      method: 'OPTIONS',
+      url: '/api/registrations',
+      headers: {
+        origin: 'https://disallowed.example',
+        'access-control-request-method': 'POST',
+        'access-control-request-headers': 'Content-Type',
+      },
+    });
+
+    assert.equal(response.headers['access-control-allow-origin'], undefined);
+  });
 });
 
 describe('Registration deadline enforcement (2027-01-26T23:59:59+05:30)', () => {
