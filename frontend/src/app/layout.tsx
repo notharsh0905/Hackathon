@@ -61,6 +61,18 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
+          href="/images/v2/hero-dark.webp"
+          media="(prefers-color-scheme: dark)"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/v2/hero-light.webp"
+          media="(prefers-color-scheme: light)"
+        />
+        <link
+          rel="preload"
+          as="image"
           href="/images/hands-bw.jpg"
           fetchPriority="high"
         />

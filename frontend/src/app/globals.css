@@ -76,33 +76,153 @@ body {
     color 0.2s ease;
 }
 
-/* Hero media adaptation: seamless on pure black (dark) & pure white (light) */
+/* Hero media adaptation: seamless over v2 green gradient (dark) & mint gradient (light) */
+#top {
+  background-color: #16a34a;
+  background-image: url("/images/v2/hero-dark.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+html[data-theme="light"] #top {
+  background-color: #e6ffea;
+  background-image: url("/images/v2/hero-light.webp");
+}
+
 .hero-media-video-base {
-  opacity: 0.35;
-  filter: grayscale(1) contrast(1.25) brightness(0.75);
+  opacity: 0.42;
+  filter: grayscale(1) contrast(1.2) brightness(0.85);
   mix-blend-mode: screen;
 }
 
 .hero-media-img-base {
-  opacity: 0.85;
+  opacity: 0.9;
   mix-blend-mode: screen;
 }
 
 .hero-media-video-reveal {
-  opacity: 0.78;
+  opacity: 0.85;
 }
 
 .hero-media-img-reveal {
-  opacity: 0.95;
+  opacity: 0.96;
   mix-blend-mode: screen;
 }
 
 .hero-vignette {
   background: radial-gradient(
-    ellipse at center,
-    rgba(0, 0, 0, 0.4) 0%,
-    rgba(0, 0, 0, 0.75) 85%
+    ellipse 58% 52% at center,
+    rgba(0, 0, 0, 0.34) 0%,
+    rgba(0, 0, 0, 0.08) 70%,
+    rgba(0, 0, 0, 0) 100%
   );
+}
+
+/* v2 Editorial Collage Section Backgrounds (auto dark/light via data-theme) */
+#about,
+#timeline,
+#prizes,
+#focus-areas,
+#eligibility,
+#register {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#about {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    url("/images/v2/about-dark.webp");
+}
+html[data-theme="light"] #about {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    url("/images/v2/about-light.webp");
+}
+
+#timeline {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    url("/images/v2/timeline-dark.webp");
+}
+html[data-theme="light"] #timeline {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    url("/images/v2/timeline-light.webp");
+}
+
+#prizes {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    url("/images/v2/prizes-dark.webp");
+}
+html[data-theme="light"] #prizes {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    url("/images/v2/prizes-light.webp");
+}
+
+#focus-areas {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    url("/images/v2/focus-dark.webp");
+}
+html[data-theme="light"] #focus-areas {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    url("/images/v2/focus-light.webp");
+}
+
+#eligibility {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    url("/images/v2/eligibility-dark.webp");
+}
+html[data-theme="light"] #eligibility {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    url("/images/v2/eligibility-light.webp");
+}
+
+#register {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    url("/images/v2/register-dark.webp");
+}
+html[data-theme="light"] #register {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    url("/images/v2/register-light.webp");
+}
+
+/* Keep card containers translucent so collage backgrounds stay visible while text stays sharp */
+#about .bg-ink,
+#focus-areas .bg-ink,
+#eligibility .bg-ink {
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+}
+html[data-theme="light"] #about .bg-ink,
+html[data-theme="light"] #focus-areas .bg-ink,
+html[data-theme="light"] #eligibility .bg-ink {
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+#timeline .bg-surface,
+#prizes .bg-surface,
+#register .bg-surface {
+  background-color: rgba(11, 11, 11, 0.76);
+  backdrop-filter: blur(4px);
+}
+html[data-theme="light"] #timeline .bg-surface,
+html[data-theme="light"] #prizes .bg-surface,
+html[data-theme="light"] #register .bg-surface {
+  background-color: rgba(248, 252, 248, 0.82);
+  backdrop-filter: blur(4px);
 }
 
 /* High-contrast readable lime text/borders/icons in pitch light mode

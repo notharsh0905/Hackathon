@@ -205,10 +205,10 @@ export function HeroSection() {
         </filter>
       </svg>
 
-      {/* Base uncoloured layer: rotating Earth video (grayscale) + B&W hands */}
+      {/* Base uncoloured layer: rotating Earth video (grayscale) + B&W hands over v2 gradient bg */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden bg-ink"
+        className="hero-v2-stage pointer-events-none absolute inset-0 overflow-hidden"
       >
         <picture className="pointer-events-none absolute inset-0 h-full w-full">
           <source
