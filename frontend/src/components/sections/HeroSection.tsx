@@ -279,7 +279,7 @@ export function HeroSection() {
       </div>
 
       {/* Center editorial lockup matching KaneCLI */}
-      <div className="relative z-10 container-page flex flex-col items-center text-center">
+      <div className="hero-text-lockup relative z-10 container-page flex flex-col items-center text-center">
         <p className="font-pixel text-xs uppercase tracking-[0.22em] text-muted sm:text-base lg:text-xl">
           WELCOME TO
         </p>
