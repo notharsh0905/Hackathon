@@ -58,7 +58,8 @@ export function ScrambleText({ text, className = "" }: ScrambleTextProps) {
   }, [text]);
 
   return (
-    <span ref={ref} className={className} aria-label={text}>
+    <span ref={ref} className={className}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{display}</span>
     </span>
   );

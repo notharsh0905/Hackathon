@@ -63,7 +63,7 @@ export function Navbar() {
           onClick={() => setMobileOpen(false)}
         >
           <img
-            src="/images/csjmu-logo.png"
+            src="/images/csjmu-logo.webp"
             alt="CSJMU Logo"
             width={36}
             height={36}

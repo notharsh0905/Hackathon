@@ -10,7 +10,7 @@ export function Footer() {
         <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
           <div className="flex items-center gap-3">
             <img
-              src="/images/csjmu-logo.png"
+              src="/images/csjmu-logo.webp"
               alt="Chhatrapati Shahu Ji Maharaj Vishwavidyalaya, Kanpur Official Logo"
               width={36}
               height={36}
