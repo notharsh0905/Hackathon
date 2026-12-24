@@ -278,6 +278,12 @@ export function HeroSection() {
         <div className="hero-vignette absolute inset-0" />
       </div>
 
+      {/* Fullscreen edge-to-edge readability scrim over hero stage */}
+      <div
+        aria-hidden="true"
+        className="hero-scrim-overlay pointer-events-none absolute inset-0 z-[5]"
+      />
+
       {/* Center editorial lockup matching KaneCLI */}
       <div className="hero-text-lockup relative z-10 container-page flex flex-col items-center text-center">
         <p className="font-pixel text-xs uppercase tracking-[0.22em] text-muted sm:text-base lg:text-xl">

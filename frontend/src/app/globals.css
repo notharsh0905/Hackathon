@@ -128,8 +128,7 @@ html[data-theme="light"] .hero-v2-stage {
   mix-blend-mode: screen;
 }
 
-.hero-text-lockup {
-  text-shadow: 0 2px 16px rgba(3, 24, 11, 0.85);
+.hero-scrim-overlay {
   background: radial-gradient(
     ellipse 62% 54% at 50% 48%,
     rgba(4, 32, 15, 0.62) 0%,
@@ -138,14 +137,21 @@ html[data-theme="light"] .hero-v2-stage {
   );
 }
 
-html[data-theme="light"] .hero-text-lockup {
-  text-shadow: 0 1px 14px rgba(236, 253, 242, 0.95), 0 0 28px rgba(236, 253, 242, 0.85);
+html[data-theme="light"] .hero-scrim-overlay {
   background: radial-gradient(
     ellipse 62% 54% at 50% 48%,
     rgba(236, 253, 242, 0.78) 0%,
     rgba(236, 253, 242, 0.42) 58%,
     transparent 100%
   );
+}
+
+.hero-text-lockup {
+  text-shadow: 0 2px 16px rgba(3, 24, 11, 0.85);
+}
+
+html[data-theme="light"] .hero-text-lockup {
+  text-shadow: 0 1px 14px rgba(236, 253, 242, 0.95), 0 0 28px rgba(236, 253, 242, 0.85);
 }
 
 .hero-vignette {
