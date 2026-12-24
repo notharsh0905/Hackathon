@@ -176,6 +176,7 @@ export function HeroSection() {
           loop
           playsInline
           preload="metadata"
+          poster="/images/earth-video-poster.jpg"
           className="hero-media-video-base absolute inset-0 h-full w-full object-cover object-center"
         >
           <source src="/media/earth-video.mp4" type="video/mp4" />

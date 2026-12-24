@@ -58,6 +58,17 @@ export default function RootLayout({
       className={`${interTight.variable} ${doto.variable} ${ibmPlexMono.variable} ${silkscreen.variable} h-full antialiased`}
     >
       <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hands-bw.jpg"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/earth-video-poster.jpg"
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var mq=window.matchMedia("(prefers-color-scheme: light)");document.documentElement.dataset.theme=mq.matches?"light":"dark";}catch(e){}})();`,
