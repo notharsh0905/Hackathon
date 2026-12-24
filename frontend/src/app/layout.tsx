@@ -67,7 +67,14 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
+          href="/images/earth-video-poster-mobile.jpg"
+          media="(max-width: 767px)"
+        />
+        <link
+          rel="preload"
+          as="image"
           href="/images/earth-video-poster.jpg"
+          media="(min-width: 768px)"
         />
         <script
           dangerouslySetInnerHTML={{

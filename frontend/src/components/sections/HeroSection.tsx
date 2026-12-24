@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { EVENT_INFO } from "@/data/event";
 import { HeroTitleCanvas } from "@/components/ui/HeroTitleCanvas";
 
@@ -10,6 +10,47 @@ export function HeroSection() {
   const dispRef = useRef<SVGFEDisplacementMapElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const colorCanvasRef = useRef<HTMLCanvasElement>(null);
+  const [mediaReady, setMediaReady] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    const activate = () => {
+      if (!cancelled) setMediaReady(true);
+    };
+
+    const onLoad = () => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(activate, { timeout: 1200 });
+      } else {
+        globalThis.setTimeout(activate, 150);
+      }
+    };
+
+    if (document.readyState === "complete") {
+      onLoad();
+    } else {
+      window.addEventListener("load", onLoad, { once: true });
+    }
+
+    const el = sectionRef.current;
+    el?.addEventListener("pointerenter", activate, { once: true });
+    el?.addEventListener("pointerdown", activate, { once: true });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", onLoad);
+      el?.removeEventListener("pointerenter", activate);
+      el?.removeEventListener("pointerdown", activate);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (mediaReady && videoRef.current) {
+      videoRef.current.play().catch(() => {
+        // Autoplay may be blocked by browser policy
+      });
+    }
+  }, [mediaReady]);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -169,17 +210,31 @@ export function HeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 overflow-hidden bg-ink"
       >
+        <picture className="pointer-events-none absolute inset-0 h-full w-full">
+          <source
+            media="(max-width: 767px)"
+            srcSet="/images/earth-video-poster-mobile.jpg"
+          />
+          <img
+            src="/images/earth-video-poster.jpg"
+            alt=""
+            loading="eager"
+            decoding="async"
+            className={`hero-media-video-base absolute inset-0 h-full w-full object-cover object-center ${mediaReady ? "opacity-0" : ""}`}
+          />
+        </picture>
+
         <video
           ref={videoRef}
-          autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
-          poster="/images/earth-video-poster.jpg"
+          preload="none"
           className="hero-media-video-base absolute inset-0 h-full w-full object-cover object-center"
         >
-          <source src="/media/earth-video.mp4" type="video/mp4" />
+          {mediaReady && (
+            <source src="/media/earth-video.mp4" type="video/mp4" />
+          )}
         </video>
 
         <img
@@ -208,13 +263,15 @@ export function HeroSection() {
               className="hero-media-video-reveal absolute inset-0 h-full w-full object-cover object-center"
             />
 
-            <img
-              src="/images/hands-color.jpg"
-              alt=""
-              loading="eager"
-              decoding="async"
-              className="hero-media-img-reveal absolute inset-0 h-full w-full object-cover object-center"
-            />
+            {mediaReady && (
+              <img
+                src="/images/hands-color.jpg"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="hero-media-img-reveal absolute inset-0 h-full w-full object-cover object-center"
+              />
+            )}
           </div>
         </div>
 
