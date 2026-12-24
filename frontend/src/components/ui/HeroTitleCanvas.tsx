@@ -41,11 +41,11 @@ export function HeroTitleCanvas() {
     let fontSize = 56;
     let textColor =
       document.documentElement.dataset.theme === "light"
-        ? "#0a0a0a"
-        : "#f2f2f2";
+        ? "#141815"
+        : "#fffdf7";
     let limeColor =
       document.documentElement.dataset.theme === "light"
-        ? "#3d6300"
+        ? "#2f4f00"
         : "#daff52";
 
     const buildParticles = () => {
@@ -226,8 +226,8 @@ export function HeroTitleCanvas() {
 
     const themeObserver = new MutationObserver(() => {
       const isLight = document.documentElement.dataset.theme === "light";
-      const next = isLight ? "#0a0a0a" : "#f2f2f2";
-      const nextLime = isLight ? "#3d6300" : "#daff52";
+      const next = isLight ? "#141815" : "#fffdf7";
+      const nextLime = isLight ? "#2f4f00" : "#daff52";
       if (next !== textColor || nextLime !== limeColor) {
         textColor = next;
         limeColor = nextLime;

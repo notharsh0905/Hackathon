@@ -9,7 +9,16 @@ export function PrizePoolSection() {
       className="scroll-mt-20 border-t border-dashed border-hairline bg-ink py-14 sm:py-20 lg:py-28"
     >
       <div className="container-page">
-        <div className="grid items-end gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="grid items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)]">
+          {/* Earth Pair 2 (left column) */}
+          <DisplacementEarthReveal
+            dirtySrc="/images/earth-2-dirty.webp"
+            cleanSrc="/images/earth-2-clean.webp"
+            alt="Interactive reveal transforming a smoking polluted Earth into a clean blue planet"
+            className="mx-auto w-56 sm:w-64"
+            aspectClassName="aspect-square"
+          />
+
           <SectionHeader
             eyebrow="Prizes"
             line1="₹1,00,000,"
@@ -24,15 +33,6 @@ export function PrizePoolSection() {
                 CSJMU participants.
               </p>
             }
-          />
-
-          {/* Earth Pair 2 replacing KaneCLI's Discobolus figure */}
-          <DisplacementEarthReveal
-            dirtySrc="/images/earth-2-dirty.webp"
-            cleanSrc="/images/earth-2-clean.webp"
-            alt="Interactive reveal transforming a smoking polluted Earth into a clean blue planet"
-            className="mx-auto w-56 sm:w-64"
-            aspectClassName="aspect-square"
           />
         </div>
 
