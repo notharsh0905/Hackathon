@@ -182,7 +182,7 @@ export function HeroSection() {
       id="top"
       ref={sectionRef}
       aria-label="SUSTAINOVATE 2027 hero"
-      className="relative isolate flex min-h-[calc(100svh-64px)] cursor-crosshair flex-col items-center justify-center overflow-hidden bg-ink py-10 text-bright sm:py-16 lg:py-20"
+      className="relative isolate flex min-h-[calc(100svh-64px)] cursor-crosshair flex-col items-center justify-center overflow-hidden py-10 text-bright sm:py-16 lg:py-20"
     >
       {/* Liquid displacement SVG filter for hero reveal */}
       <svg width="0" height="0" aria-hidden="true" className="absolute">

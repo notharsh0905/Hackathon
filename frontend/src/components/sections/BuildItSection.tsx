@@ -5,7 +5,7 @@ export function BuildItSection() {
   return (
     <section
       aria-label="Build it call to action"
-      className="border-t border-dashed border-hairline bg-ink py-12 text-bright sm:py-16"
+      className="border-t border-dashed border-hairline py-12 text-bright sm:py-16"
     >
       <div className="container-page">
         <div className="grid items-center gap-8 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-12">

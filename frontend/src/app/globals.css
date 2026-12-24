@@ -76,13 +76,13 @@ body {
     color 0.2s ease;
 }
 
-/* Hero & Footer/Build-It matching v2 gradient backgrounds with uniform readability scrim */
+/* Unified v2 seamless green theme across every section (Hero -> Footer) */
 #top,
 section[aria-label="Build it call to action"],
 footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
-  background-color: #0b2e16;
+  background-color: #0b4a22;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.62)),
+    linear-gradient(rgba(5, 42, 19, 0.34), rgba(5, 42, 19, 0.42)),
     url("/images/v2/hero-dark.webp");
   background-size: cover;
   background-position: center;
@@ -92,26 +92,26 @@ footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
 html[data-theme="light"] #top,
 html[data-theme="light"] section[aria-label="Build it call to action"],
 html[data-theme="light"] footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
-  background-color: #ecfbf0;
+  background-color: #d8fbe2;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.56)),
+    linear-gradient(rgba(224, 252, 232, 0.28), rgba(224, 252, 232, 0.36)),
     url("/images/v2/hero-light.webp");
 }
 
 .hero-media-video-base {
-  opacity: 0.72;
-  filter: grayscale(1) contrast(1.22) brightness(0.96);
+  opacity: 0.78;
+  filter: grayscale(1) contrast(1.24) brightness(0.98);
   mix-blend-mode: screen;
 }
 
 .hero-media-img-base {
-  opacity: 0.96;
-  filter: grayscale(1) contrast(1.2) brightness(1.02);
+  opacity: 0.98;
+  filter: grayscale(1) contrast(1.22) brightness(1.04);
   mix-blend-mode: screen;
 }
 
 .hero-media-video-reveal {
-  opacity: 0.92;
+  opacity: 0.94;
 }
 
 .hero-media-img-reveal {
@@ -120,14 +120,10 @@ html[data-theme="light"] footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"]
 }
 
 .hero-vignette {
-  background: radial-gradient(
-    ellipse 54% 46% at center,
-    rgba(0, 0, 0, 0.24) 0%,
-    rgba(0, 0, 0, 0) 100%
-  );
+  background: none;
 }
 
-/* v2 Editorial Collage Section Backgrounds (auto dark/light via data-theme) */
+/* v2 Editorial Collage Section Backgrounds (auto dark/light, unified green tint) */
 #about,
 #timeline,
 #prizes,
@@ -135,74 +131,84 @@ html[data-theme="light"] footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"]
 #eligibility,
 #register {
   position: relative;
+  background-color: #0b4a22;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
+html[data-theme="light"] #about,
+html[data-theme="light"] #timeline,
+html[data-theme="light"] #prizes,
+html[data-theme="light"] #focus-areas,
+html[data-theme="light"] #eligibility,
+html[data-theme="light"] #register {
+  background-color: #d8fbe2;
+}
+
 #about {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
     url("/images/v2/about-dark.webp");
 }
 html[data-theme="light"] #about {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
     url("/images/v2/about-light.webp");
 }
 
 #timeline {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
     url("/images/v2/timeline-dark.webp");
 }
 html[data-theme="light"] #timeline {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
     url("/images/v2/timeline-light.webp");
 }
 
 #prizes {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
     url("/images/v2/prizes-dark.webp");
 }
 html[data-theme="light"] #prizes {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
     url("/images/v2/prizes-light.webp");
 }
 
 #focus-areas {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
     url("/images/v2/focus-dark.webp");
 }
 html[data-theme="light"] #focus-areas {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
     url("/images/v2/focus-light.webp");
 }
 
 #eligibility {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
     url("/images/v2/eligibility-dark.webp");
 }
 html[data-theme="light"] #eligibility {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
     url("/images/v2/eligibility-light.webp");
 }
 
 #register {
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.56), rgba(0, 0, 0, 0.68)),
+    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
     url("/images/v2/register-dark.webp");
 }
 html[data-theme="light"] #register {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.7)),
+    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
     url("/images/v2/register-light.webp");
 }
 
@@ -306,11 +312,7 @@ html[data-theme="light"] .hero-media-img-reveal {
 }
 
 html[data-theme="light"] .hero-vignette {
-  background: radial-gradient(
-    ellipse 54% 46% at center,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
+  background: none;
 }
 
 .container-page {
