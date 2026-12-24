@@ -76,14 +76,12 @@ body {
     color 0.2s ease;
 }
 
-/* Unified v2 seamless green theme across every section (Hero -> Footer) */
+/* Hero & Footer/Build-It exact clean green gradient backgrounds */
 #top,
 section[aria-label="Build it call to action"],
 footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
-  background-color: #0b4a22;
-  background-image:
-    linear-gradient(rgba(5, 42, 19, 0.34), rgba(5, 42, 19, 0.42)),
-    url("/images/v2/hero-dark.webp");
+  background-color: #16a34a;
+  background-image: url("/images/v2/hero-dark.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -92,26 +90,33 @@ footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
 html[data-theme="light"] #top,
 html[data-theme="light"] section[aria-label="Build it call to action"],
 html[data-theme="light"] footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
-  background-color: #d8fbe2;
-  background-image:
-    linear-gradient(rgba(224, 252, 232, 0.28), rgba(224, 252, 232, 0.36)),
-    url("/images/v2/hero-light.webp");
+  background-color: #e6ffea;
+  background-image: url("/images/v2/hero-light.webp");
+}
+
+/* Blend modes on the hero stage composite directly onto #top's green gradient */
+.hero-v2-stage {
+  mix-blend-mode: screen;
+}
+
+html[data-theme="light"] .hero-v2-stage {
+  mix-blend-mode: multiply;
 }
 
 .hero-media-video-base {
-  opacity: 0.78;
-  filter: grayscale(1) contrast(1.24) brightness(0.98);
+  opacity: 0.72;
+  filter: grayscale(1) contrast(1.25) brightness(0.95);
   mix-blend-mode: screen;
 }
 
 .hero-media-img-base {
-  opacity: 0.98;
-  filter: grayscale(1) contrast(1.22) brightness(1.04);
+  opacity: 0.96;
+  filter: grayscale(1) contrast(1.22) brightness(1.02);
   mix-blend-mode: screen;
 }
 
 .hero-media-video-reveal {
-  opacity: 0.94;
+  opacity: 0.92;
 }
 
 .hero-media-img-reveal {

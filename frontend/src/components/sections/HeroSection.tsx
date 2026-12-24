@@ -205,10 +205,10 @@ export function HeroSection() {
         </filter>
       </svg>
 
-      {/* Foreground media layer: rotating Earth video + hands crisp above gradient bg */}
+      {/* Foreground media layer: NO z-index stacking isolation so blend modes composite onto #top green gradient */}
       <div
         aria-hidden="true"
-        className="hero-v2-stage pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+        className="hero-v2-stage pointer-events-none absolute inset-0 overflow-hidden"
       >
         <picture className="pointer-events-none absolute inset-0 h-full w-full">
           <source
