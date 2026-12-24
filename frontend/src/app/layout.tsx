@@ -61,13 +61,13 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/v2/hero-dark.webp"
+          href="/images/v2/hero-dark-v3.webp"
           media="(prefers-color-scheme: dark)"
         />
         <link
           rel="preload"
           as="image"
-          href="/images/v2/hero-light.webp"
+          href="/images/v2/hero-light-v3.webp"
           media="(prefers-color-scheme: light)"
         />
         <link

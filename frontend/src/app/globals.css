@@ -76,12 +76,14 @@ body {
     color 0.2s ease;
 }
 
-/* Hero & Footer/Build-It exact clean green gradient backgrounds */
+/* Hero & Footer/Build-It exact clean green gradient backgrounds with matching dark/light filter scrim */
 #top,
 section[aria-label="Build it call to action"],
 footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
-  background-color: #16a34a;
-  background-image: url("/images/v2/hero-dark.webp");
+  background-color: #0b4a22;
+  background-image:
+    linear-gradient(rgba(5, 42, 19, 0.62), rgba(5, 42, 19, 0.62)),
+    url("/images/v2/hero-dark-v3.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -90,8 +92,10 @@ footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
 html[data-theme="light"] #top,
 html[data-theme="light"] section[aria-label="Build it call to action"],
 html[data-theme="light"] footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
-  background-color: #e6ffea;
-  background-image: url("/images/v2/hero-light.webp");
+  background-color: #d8fbe2;
+  background-image:
+    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
+    url("/images/v2/hero-light-v3.webp");
 }
 
 /* Blend modes on the hero stage composite directly onto #top's green gradient */
