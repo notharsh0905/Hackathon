@@ -9,27 +9,27 @@ export function BuildItSection() {
     >
       <div className="container-page">
         <div className="flex flex-col items-center gap-8 sm:gap-10">
-          <div className="grid w-full max-w-4xl grid-cols-3 items-end justify-items-center gap-3 sm:gap-8 lg:gap-12">
+          <div className="grid w-full max-w-4xl grid-cols-3 items-center justify-items-center gap-6 sm:gap-10 lg:gap-16">
+            <DisplacementEarthReveal
+              dirtySrc="/images/earth-3-dirty.webp"
+              cleanSrc="/images/earth-3-clean.webp"
+              alt="Interactive reveal transforming cupped hands holding dry polluted soil and a wilted plant into healthy clean soil with a green sprout"
+              className="w-full max-w-[11rem] sm:max-w-[13rem] lg:max-w-[15rem]"
+              aspectClassName="aspect-square"
+            />
             <DisplacementEarthReveal
               dirtySrc="/images/earth-1-dirty.webp"
               cleanSrc="/images/earth-1-clean.webp"
               alt="Interactive reveal transforming polluted Earth into a clean thriving Earth"
               className="w-full max-w-[11rem] sm:max-w-[13rem] lg:max-w-[15rem]"
-              aspectClassName="aspect-[1/1]"
+              aspectClassName="aspect-square"
             />
             <DisplacementEarthReveal
               dirtySrc="/images/earth-2-dirty.webp"
               cleanSrc="/images/earth-2-clean.webp"
               alt="Interactive reveal transforming smokestack-polluted Earth into a clean green Earth"
               className="w-full max-w-[11rem] sm:max-w-[13rem] lg:max-w-[15rem]"
-              aspectClassName="aspect-[1/1]"
-            />
-            <DisplacementEarthReveal
-              dirtySrc="/images/earth-3-dirty.webp"
-              cleanSrc="/images/earth-3-clean.webp"
-              alt="Interactive reveal transforming cupped hands holding dry polluted soil and a wilted plant into healthy clean soil with a green sprout"
-              className="w-full max-w-[11rem] sm:max-w-[13rem] lg:max-w-[15rem]"
-              aspectClassName="aspect-[56/51]"
+              aspectClassName="aspect-square"
             />
           </div>
 

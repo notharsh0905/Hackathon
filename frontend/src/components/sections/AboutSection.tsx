@@ -1,7 +1,6 @@
 import { EVENT_INFO } from "@/data/event";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Reveal } from "@/components/ui/Reveal";
-import { DisplacementEarthReveal } from "@/components/ui/DisplacementEarthReveal";
 
 const ABOUT_PILLARS = [
   {
@@ -28,17 +27,7 @@ export function AboutSection() {
       className="scroll-mt-20 border-t border-dashed border-hairline bg-ink py-14 sm:py-20 lg:py-28"
     >
       <div className="container-page">
-        <div className="grid items-center gap-10 md:grid-cols-[auto_minmax(0,1fr)]">
-          {/* Seamless Earth Pair 1 (left column) */}
-          <DisplacementEarthReveal
-            dirtySrc="/images/earth-1-dirty.webp"
-            cleanSrc="/images/earth-1-clean.webp"
-            alt="Interactive reveal transforming a polluted globe held in hands into a healthy sprouted Earth"
-            className="mx-auto w-56 sm:w-64"
-            aspectClassName="aspect-[1619/2000]"
-          />
-
-          <SectionHeader
+        <SectionHeader
             eyebrow="About the hackathon"
             line1="Transform ideas,"
             line2="Into sustainable ventures."
@@ -57,7 +46,6 @@ export function AboutSection() {
               </>
             }
           />
-        </div>
 
         <div className="mt-14 grid gap-px border border-dashed border-hairline bg-hairline md:grid-cols-3">
           {ABOUT_PILLARS.map((pillar, idx) => (
