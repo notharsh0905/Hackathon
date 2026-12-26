@@ -5,6 +5,7 @@ import { createSqliteDatabase } from './config/database.js';
 import { loadEnv } from './config/env.js';
 import { registerErrorHandlers } from './middleware/error-handler.js';
 import type { RegistrationRepository } from './models/registration.model.js';
+import { PostgresRegistrationRepository } from './models/postgres-registration.repository.js';
 import { SqliteRegistrationRepository } from './models/sqlite-registration.repository.js';
 import { registerApiRoutes } from './routes/index.js';
 import { RegistrationService } from './services/registration.service.js';
@@ -26,12 +27,23 @@ export async function buildApp(options: BuildAppOptions = {}): Promise<FastifyIn
 
   let registrationRepository = options.registrationRepository;
   if (!registrationRepository) {
-    const dbHandle = createSqliteDatabase(env.DATABASE_URL);
-    registrationRepository = new SqliteRegistrationRepository(dbHandle.db);
+    const dbUrl = env.DATABASE_URL.trim();
+    if (dbUrl.startsWith('postgres://') || dbUrl.startsWith('postgresql://')) {
+      const pgRepo = new PostgresRegistrationRepository(dbUrl);
+      await pgRepo.init();
+      registrationRepository = pgRepo;
 
-    app.addHook('onClose', async () => {
-      dbHandle.close();
-    });
+      app.addHook('onClose', async () => {
+        await pgRepo.close();
+      });
+    } else {
+      const dbHandle = createSqliteDatabase(dbUrl);
+      registrationRepository = new SqliteRegistrationRepository(dbHandle.db);
+
+      app.addHook('onClose', async () => {
+        dbHandle.close();
+      });
+    }
   }
 
   const registrationService = new RegistrationService({
