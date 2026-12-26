@@ -54,7 +54,7 @@ export async function submitRegistration(
     : `${normalizedBase}/api/registrations`;
 
   const controller = new AbortController();
-  const timeoutId = globalThis.setTimeout(() => controller.abort(), 15000);
+  const timeoutId = globalThis.setTimeout(() => controller.abort(), 45000);
 
   let response: Response;
   try {
@@ -70,7 +70,7 @@ export async function submitRegistration(
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") {
       throw new RegistrationApiError(
-        "Registration request timed out. Please check your connection and try again.",
+        "The server is taking longer than expected to respond (it may be waking up). Your registration may still have been received—please wait a moment before trying again to avoid duplicate submissions.",
         408
       );
     }
