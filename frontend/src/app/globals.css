@@ -20,17 +20,17 @@
 
 html[data-theme="light"] {
   color-scheme: light;
-  --ink: #ffffff;
-  --bright: #141815;
-  --muted: #1f2622;
-  --lightgray: #2d3631;
-  --hairline: #cbd5ce;
-  --surface: #f4f7f4;
-  --surface-2: #e7ede8;
-  --lime: #daff52;
-  --lime-ink: #2f4f00;
+  --ink: #e5f7e8;
+  --bright: #17251b;
+  --muted: #35483a;
+  --lightgray: #35483a;
+  --hairline: #c5d4c3;
+  --surface: #f5f8f2;
+  --surface-2: #e5f7e8;
+  --lime: #b9ef35;
+  --lime-ink: #315c28;
   --lime-deep: #eef8cf;
-  --card: #141815;
+  --card: #17251b;
   --danger: #c62828;
   --danger-deep: #fdecea;
 }
@@ -68,12 +68,20 @@ html {
 body {
   background-color: var(--ink);
   color: var(--bright);
-  font-family: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  body {
+    font-size: 18px;
+  }
 }
 
 /* Hero & Footer/Build-It exact clean green gradient backgrounds with matching dark/light filter scrim */
@@ -183,81 +191,85 @@ html[data-theme="light"] #register {
 
 #about {
   background-image:
-    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
+    linear-gradient(90deg, rgba(5, 32, 16, 0.92) 0%, rgba(5, 42, 19, 0.82) 55%, rgba(5, 42, 19, 0.42) 100%),
     url("/images/v2/about-dark.webp");
 }
 html[data-theme="light"] #about {
   background-image:
-    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
+    linear-gradient(90deg, rgba(245, 248, 242, 0.95) 0%, rgba(229, 247, 232, 0.88) 55%, rgba(229, 247, 232, 0.35) 100%),
     url("/images/v2/about-light.webp");
 }
 
 #timeline {
   background-image:
-    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
+    linear-gradient(90deg, rgba(5, 32, 16, 0.92) 0%, rgba(5, 42, 19, 0.82) 55%, rgba(5, 42, 19, 0.42) 100%),
     url("/images/v2/timeline-dark.webp");
 }
 html[data-theme="light"] #timeline {
   background-image:
-    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
+    linear-gradient(90deg, rgba(245, 248, 242, 0.95) 0%, rgba(229, 247, 232, 0.88) 55%, rgba(229, 247, 232, 0.35) 100%),
     url("/images/v2/timeline-light.webp");
 }
 
 #prizes {
   background-image:
-    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
+    linear-gradient(90deg, rgba(5, 32, 16, 0.92) 0%, rgba(5, 42, 19, 0.82) 55%, rgba(5, 42, 19, 0.42) 100%),
     url("/images/v2/prizes-dark.webp");
 }
 html[data-theme="light"] #prizes {
   background-image:
-    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
+    linear-gradient(90deg, rgba(245, 248, 242, 0.95) 0%, rgba(229, 247, 232, 0.88) 55%, rgba(229, 247, 232, 0.35) 100%),
     url("/images/v2/prizes-light.webp");
 }
 
 #focus-areas {
   background-image:
-    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
+    linear-gradient(90deg, rgba(5, 32, 16, 0.92) 0%, rgba(5, 42, 19, 0.82) 55%, rgba(5, 42, 19, 0.42) 100%),
     url("/images/v2/focus-dark.webp");
 }
 html[data-theme="light"] #focus-areas {
   background-image:
-    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
+    linear-gradient(90deg, rgba(245, 248, 242, 0.95) 0%, rgba(229, 247, 232, 0.88) 55%, rgba(229, 247, 232, 0.35) 100%),
     url("/images/v2/focus-light.webp");
 }
 
 #eligibility {
   background-image:
-    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
+    linear-gradient(90deg, rgba(5, 32, 16, 0.92) 0%, rgba(5, 42, 19, 0.82) 55%, rgba(5, 42, 19, 0.42) 100%),
     url("/images/v2/eligibility-dark.webp");
 }
 html[data-theme="light"] #eligibility {
   background-image:
-    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
+    linear-gradient(90deg, rgba(245, 248, 242, 0.95) 0%, rgba(229, 247, 232, 0.88) 55%, rgba(229, 247, 232, 0.35) 100%),
     url("/images/v2/eligibility-light.webp");
 }
 
 #register {
   background-image:
-    linear-gradient(rgba(5, 42, 19, 0.42), rgba(5, 42, 19, 0.42)),
+    linear-gradient(90deg, rgba(5, 32, 16, 0.92) 0%, rgba(5, 42, 19, 0.82) 55%, rgba(5, 42, 19, 0.42) 100%),
     url("/images/v2/register-dark.webp");
 }
 html[data-theme="light"] #register {
   background-image:
-    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
+    linear-gradient(90deg, rgba(245, 248, 242, 0.95) 0%, rgba(229, 247, 232, 0.88) 55%, rgba(229, 247, 232, 0.35) 100%),
     url("/images/v2/register-light.webp");
 }
 
-/* Keep card containers translucent so collage backgrounds stay visible while text stays sharp */
+/* Keep card containers nearly opaque so text stays sharp while collage backgrounds remain visible */
 #about .bg-ink,
 #focus-areas .bg-ink,
-#eligibility .bg-ink {
-  background-color: rgba(0, 0, 0, 0.72);
-  backdrop-filter: blur(4px);
+#eligibility .bg-ink,
+#timeline .bg-surface,
+#prizes .bg-surface {
+  background-color: rgba(8, 20, 12, 0.88);
+  backdrop-filter: blur(6px);
 }
 html[data-theme="light"] #about .bg-ink,
 html[data-theme="light"] #focus-areas .bg-ink,
-html[data-theme="light"] #eligibility .bg-ink {
-  background-color: rgba(255, 255, 255, 0.78);
+html[data-theme="light"] #eligibility .bg-ink,
+html[data-theme="light"] #timeline .bg-surface,
+html[data-theme="light"] #prizes .bg-surface {
+  background-color: rgba(245, 248, 242, 0.94);
   backdrop-filter: blur(4px);
 }
 

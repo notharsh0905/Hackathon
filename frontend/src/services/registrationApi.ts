@@ -24,7 +24,11 @@ export class RegistrationApiError extends Error {
 }
 
 export function isDevMockMode(): boolean {
-  return !API_BASE_URL;
+  return process.env.NODE_ENV !== "production" && !API_BASE_URL;
+}
+
+export function isBackendMissingInProd(): boolean {
+  return process.env.NODE_ENV === "production" && !API_BASE_URL;
 }
 
 /**
@@ -35,6 +39,12 @@ export async function submitRegistration(
   payload: RegistrationPayload
 ): Promise<RegistrationSuccessResponse> {
   if (!API_BASE_URL) {
+    if (process.env.NODE_ENV === "production") {
+      throw new RegistrationApiError(
+        "Registration backend is not configured (missing NEXT_PUBLIC_API_BASE_URL). Registrations cannot be persisted right now.",
+        503
+      );
+    }
     return submitWithDevMockAdapter(payload);
   }
 
@@ -43,14 +53,34 @@ export async function submitRegistration(
     ? `${normalizedBase}/registrations`
     : `${normalizedBase}/api/registrations`;
 
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: {
-      Accept: "application/json",
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  const controller = new AbortController();
+  const timeoutId = globalThis.setTimeout(() => controller.abort(), 15000);
+
+  let response: Response;
+  try {
+    response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal,
+    });
+  } catch (err) {
+    if (err instanceof DOMException && err.name === "AbortError") {
+      throw new RegistrationApiError(
+        "Registration request timed out. Please check your connection and try again.",
+        408
+      );
+    }
+    throw new RegistrationApiError(
+      "Unable to reach the registration server. Please check your connection and try again.",
+      503
+    );
+  } finally {
+    globalThis.clearTimeout(timeoutId);
+  }
 
   const body = await response.json().catch(() => null);
 

@@ -25,12 +25,14 @@ export function TimelineSection() {
           />
 
           <Reveal delaySeconds={0.1}>
-            <ol className="border-t border-dashed border-hairline">
+            <ol className="border border-dashed border-hairline bg-surface">
               {TIMELINE_MILESTONES.map((milestone) => (
                 <li
                   key={milestone.date}
-                  className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 border-b border-dashed border-hairline px-3 py-4 transition-colors sm:grid-cols-[9.5rem_minmax(0,1fr)_auto] sm:gap-4 ${
-                    milestone.isDeadline ? "bg-surface" : "hover:bg-surface/50"
+                  className={`grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 border-b border-dashed border-hairline px-4 py-4 last:border-b-0 transition-colors sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:gap-4 sm:px-5 ${
+                    milestone.isDeadline
+                      ? "bg-lime-deep/60"
+                      : "hover:bg-surface-2/60"
                   }`}
                 >
                   <span

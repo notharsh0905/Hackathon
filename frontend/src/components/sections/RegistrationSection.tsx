@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { FOCUS_AREAS } from "@/data/event";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import {
@@ -104,6 +104,19 @@ export function RegistrationSection() {
 
   const formRef = useRef<HTMLFormElement>(null);
   const mockMode = isDevMockMode();
+
+  useEffect(() => {
+    const onSelectFocus = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      if (customEvent.detail) {
+        setValues((prev) => ({ ...prev, focus_area: customEvent.detail }));
+      }
+    };
+    window.addEventListener("sustainovate:select-focus", onSelectFocus);
+    return () => {
+      window.removeEventListener("sustainovate:select-focus", onSelectFocus);
+    };
+  }, []);
 
   function handleChange(name: FieldName, value: string) {
     setValues((prev) => ({ ...prev, [name]: value }));

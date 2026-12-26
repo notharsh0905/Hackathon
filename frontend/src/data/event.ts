@@ -21,6 +21,7 @@ export interface FocusArea {
     | "climate-action";
   title: string;
   tag: string;
+  description: string;
 }
 
 export const EVENT_INFO = {
@@ -76,35 +77,47 @@ export const FOCUS_AREAS: FocusArea[] = [
     slug: "clean-energy",
     title: "Clean Energy",
     tag: "ENERGY",
+    description:
+      "Renewable generation, smart microgrids, and energy-efficiency tools for campuses and communities.",
   },
   {
     number: "02",
     slug: "sustainable-agriculture",
     title: "Sustainable Agriculture",
     tag: "AGRI",
+    description:
+      "Precision farming, soil health monitoring, and low-impact supply chains for resilient food systems.",
   },
   {
     number: "03",
     slug: "waste-management",
     title: "Waste Management",
     tag: "CIRCULAR",
+    description:
+      "Smart sorting, upcycling workflows, and circular-economy platforms that reduce landfill waste.",
   },
   {
     number: "04",
     slug: "water-conservation",
     title: "Water Conservation",
     tag: "WATER",
+    description:
+      "Leak detection, rainwater harvesting, and greywater reuse systems for sustainable water stewardship.",
   },
   {
     number: "05",
     slug: "green-technology",
     title: "Green Technology",
     tag: "TECH",
+    description:
+      "Low-carbon software, eco-friendly hardware, and sustainable digital infrastructure.",
   },
   {
     number: "06",
     slug: "climate-action",
     title: "Climate Action",
     tag: "CLIMATE",
+    description:
+      "Carbon tracking, urban heat mitigation, and climate-resilience tools for local communities.",
   },
 ];

@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: sustainovate-2027-api
+    runtime: node
+    plan: starter
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: sustainovate-sqlite-data
+      mountPath: /opt/render/project/src/backend/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: APP_ENV
+        value: production
+      - key: PORT
+        value: "8080"
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://sustainovate-v2-csjmu.web.app
+      - key: DATABASE_URL
+        value: file:./data/sustainovate.db

@@ -27,7 +27,7 @@ export function SectionHeader({
         <ScrambleText text={line2} className="block text-bright" />
       </h2>
       {lead && (
-        <div className="mt-5 max-w-xl font-plex text-sm leading-relaxed text-lightgray md:text-base">
+        <div className="mt-5 max-w-[600px] font-display text-base leading-[1.6] text-lightgray md:text-lg">
           {lead}
         </div>
       )}

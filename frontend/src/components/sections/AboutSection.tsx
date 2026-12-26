@@ -63,7 +63,7 @@ export function AboutSection() {
               <h3 className="mt-5 font-display text-xl text-bright">
                 {pillar.title}
               </h3>
-              <p className="mt-2 font-plex text-sm leading-relaxed text-lightgray">
+              <p className="mt-2 font-display text-base leading-[1.6] text-lightgray md:text-lg">
                 {pillar.body}
               </p>
             </Reveal>

@@ -29,23 +29,27 @@ export function ScrambleText({ text, className = "" }: ScrambleTextProps) {
         observer.disconnect();
 
         let step = 0;
-        const total = text.length + 8;
+        const totalSteps = 12;
+        const intervalMs = 30; // 12 * 30ms = 360ms (< 500ms)
         timer = window.setInterval(() => {
           step++;
+          const revealedCount = Math.ceil((step / totalSteps) * text.length);
           setDisplay(
             [...text]
-              .map((ch, idx) =>
-                ch === " " || idx < step - 8
-                  ? ch
-                  : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
-              )
+              .map((ch, idx) => {
+                if (ch === " " || idx < revealedCount) return ch;
+                if (idx === revealedCount) {
+                  return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+                }
+                return ch;
+              })
               .join("")
           );
-          if (step >= total) {
+          if (step >= totalSteps) {
             window.clearInterval(timer);
             setDisplay(text);
           }
-        }, 28);
+        }, intervalMs);
       },
       { rootMargin: "0px 0px -15% 0px" }
     );

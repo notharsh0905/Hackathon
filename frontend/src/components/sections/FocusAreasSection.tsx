@@ -1,3 +1,5 @@
+"use client";
+
 import { FOCUS_AREAS } from "@/data/event";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FocusIcon } from "@/components/ui/FocusIcon";
@@ -43,10 +45,28 @@ export function FocusAreasSection() {
                     {area.title}
                   </h3>
                 </div>
+                <p className="mt-3 font-display text-base leading-[1.6] text-lightgray md:text-lg">
+                  {area.description}
+                </p>
               </div>
 
-              <div className="mt-6 border-t border-dashed border-hairline pt-4 font-pixel text-[10px] uppercase tracking-[0.2em] text-lightgray">
-                TRACK {area.number}
+              <div className="mt-6 flex items-center justify-between gap-3 border-t border-dashed border-hairline pt-4">
+                <span className="font-pixel text-[10px] uppercase tracking-[0.2em] text-lightgray">
+                  TRACK {area.number}
+                </span>
+                <a
+                  href="#register"
+                  onClick={() => {
+                    window.dispatchEvent(
+                      new CustomEvent("sustainovate:select-focus", {
+                        detail: area.title,
+                      })
+                    );
+                  }}
+                  className="font-pixel text-[11px] uppercase tracking-[0.15em] text-[color:var(--lime-ink)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                >
+                  Select track →
+                </a>
               </div>
             </Reveal>
           ))}
