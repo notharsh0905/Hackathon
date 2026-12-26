@@ -84,13 +84,21 @@ body {
   }
 }
 
-/* Hero & Footer/Build-It exact clean green gradient backgrounds with matching dark/light filter scrim */
+.site-navbar {
+  background-color: rgba(5, 32, 16, 0.85);
+}
+
+html[data-theme="light"] .site-navbar {
+  background-color: rgba(229, 247, 232, 0.85);
+}
+
+/* Hero & Footer/Build-It exact clean green gradient backgrounds aligned with About/content sections */
 #top,
 section[aria-label="Build it call to action"],
 footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
-  background-color: #0b4a22;
+  background-color: #052010;
   background-image:
-    linear-gradient(rgba(5, 42, 19, 0.62), rgba(5, 42, 19, 0.62)),
+    linear-gradient(90deg, rgba(5, 32, 16, 0.92) 0%, rgba(5, 42, 19, 0.82) 55%, rgba(5, 42, 19, 0.42) 100%),
     url("/images/v2/hero-dark-v3.webp");
   background-size: cover;
   background-position: center;
@@ -100,9 +108,9 @@ footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
 html[data-theme="light"] #top,
 html[data-theme="light"] section[aria-label="Build it call to action"],
 html[data-theme="light"] footer[aria-label="SUSTAINOVATE Hackathon 2027 Footer"] {
-  background-color: #d8fbe2;
+  background-color: #e5f7e8;
   background-image:
-    linear-gradient(rgba(224, 252, 232, 0.36), rgba(224, 252, 232, 0.36)),
+    linear-gradient(90deg, rgba(245, 248, 242, 0.95) 0%, rgba(229, 247, 232, 0.88) 55%, rgba(229, 247, 232, 0.35) 100%),
     url("/images/v2/hero-light-v3.webp");
 }
 
@@ -186,7 +194,7 @@ html[data-theme="light"] #prizes,
 html[data-theme="light"] #focus-areas,
 html[data-theme="light"] #eligibility,
 html[data-theme="light"] #register {
-  background-color: #d8fbe2;
+  background-color: #e5f7e8;
 }
 
 #about {

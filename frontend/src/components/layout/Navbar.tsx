@@ -52,7 +52,7 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-hairline bg-ink/85 backdrop-blur">
+    <header className="site-navbar sticky top-0 z-50 border-b border-hairline backdrop-blur">
       <nav
         aria-label="Primary navigation"
         className="container-page flex h-16 items-center justify-between gap-2 sm:gap-4 lg:gap-6"
