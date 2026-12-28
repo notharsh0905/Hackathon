@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 interface DisplacementEarthRevealProps {
   dirtySrc: string;
@@ -10,6 +10,7 @@ interface DisplacementEarthRevealProps {
   className?: string;
   aspectClassName?: string;
   circularMask?: boolean;
+  eager?: boolean;
 }
 
 export function DisplacementEarthReveal({
@@ -20,6 +21,7 @@ export function DisplacementEarthReveal({
   className = "mx-auto w-60 sm:w-64",
   aspectClassName = "aspect-square",
   circularMask = false,
+  eager = false,
 }: DisplacementEarthRevealProps) {
   const uid = useId().replace(/:/g, "");
   const filterId = `liquidWarp-${uid}`;
@@ -27,6 +29,34 @@ export function DisplacementEarthReveal({
   const containerRef = useRef<HTMLDivElement>(null);
   const revealLayerRef = useRef<HTMLDivElement>(null);
   const dispRef = useRef<SVGFEDisplacementMapElement>(null);
+  const [cleanReady, setCleanReady] = useState(eager);
+
+  useEffect(() => {
+    if (cleanReady) return;
+    const container = containerRef.current;
+    if (!container) return;
+
+    const enable = () => setCleanReady(true);
+    container.addEventListener("pointerenter", enable, { once: true });
+    container.addEventListener("pointerdown", enable, { once: true });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          enable();
+        }
+      },
+      { rootMargin: "120px 0px" }
+    );
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      container.removeEventListener("pointerenter", enable);
+      container.removeEventListener("pointerdown", enable);
+    };
+  }, [cleanReady]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -172,7 +202,8 @@ export function DisplacementEarthReveal({
           <img
             src={dirtySrc}
             alt=""
-            loading="lazy"
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
             decoding="async"
             className="pointer-events-none absolute inset-0 h-full w-full object-contain"
           />
@@ -198,13 +229,15 @@ export function DisplacementEarthReveal({
               <source src={videoCleanSrc} type="video/mp4" />
             </video>
           ) : (
-            <img
-              src={cleanSrc}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain"
-            />
+            cleanReady && (
+              <img
+                src={cleanSrc}
+                alt=""
+                loading={eager ? "eager" : "lazy"}
+                decoding="async"
+                className="h-full w-full object-contain"
+              />
+            )
           )}
         </div>
       </div>

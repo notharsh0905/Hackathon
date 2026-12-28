@@ -208,7 +208,7 @@ export function RegistrationSection() {
   return (
     <section
       id="register"
-      className="scroll-mt-20 border-t border-dashed border-hairline bg-ink py-20 sm:py-28"
+      className="scroll-mt-20 border-t border-dashed border-hairline bg-ink py-14 sm:py-20 lg:py-28"
     >
       <div className="container-page">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">

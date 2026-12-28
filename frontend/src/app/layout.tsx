@@ -31,9 +31,18 @@ const silkscreen = Silkscreen({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://sustainovate-2027-csjmu.web.app"),
   title: "SUSTAINOVATE Hackathon 2027 — CSJMU Kanpur",
   description:
     "Transform Ideas into Sustainable Ventures. Official hackathon organised by Chhatrapati Shahu Ji Maharaj Vishwavidyalaya, Kanpur (CSJMU). ₹1,00,000 Prize Pool. Free Registration.",
+  openGraph: {
+    title: "SUSTAINOVATE Hackathon 2027 — CSJMU Kanpur",
+    description:
+      "Transform Ideas into Sustainable Ventures. Official hackathon organised by CSJMU Kanpur. ₹1,00,000 Prize Pool. Free Registration.",
+    url: "https://sustainovate-2027-csjmu.web.app",
+    siteName: "SUSTAINOVATE Hackathon 2027",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -44,8 +53,35 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
       className={`${interTight.variable} ${doto.variable} ${ibmPlexMono.variable} ${silkscreen.variable} h-full antialiased`}
     >
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hands-bw.jpg"
+          fetchPriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/earth-video-poster-mobile.jpg"
+          media="(max-width: 767px)"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/earth-video-poster.jpg"
+          media="(min-width: 768px)"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var mq=window.matchMedia("(prefers-color-scheme: light)");document.documentElement.dataset.theme=mq.matches?"light":"dark";}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-ink text-bright font-plex selection:bg-lime selection:text-ink">
         <a
           href="#main-content"
