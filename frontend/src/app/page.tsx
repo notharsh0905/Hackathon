@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/layout/Navbar";
+import { VasudhaMarquee } from "@/components/layout/VasudhaMarquee";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <>
       <Navbar />
+      <VasudhaMarquee />
       <main id="main-content" className="flex-1">
         <HeroSection />
         <AboutSection />
