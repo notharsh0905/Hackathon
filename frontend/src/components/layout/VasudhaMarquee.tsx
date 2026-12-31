@@ -2,7 +2,7 @@ export function VasudhaMarquee() {
   return (
     <div
       aria-label="VASUDHA 2027 International Conference on Sustainability announcement"
-      className="border-b border-hairline bg-surface text-bright transition-colors duration-200"
+      className="site-navbar border-b border-hairline text-bright transition-colors duration-200"
     >
       <a
         href="https://vasudha-2027-csjmu.web.app/"
